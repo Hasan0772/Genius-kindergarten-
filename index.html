@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta name="google-site-verification" content="uHkatDEUa4UoeQ6bg-9mp-dAstvFTwqeEj83L_tC7Ro" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জিনিয়াস কিন্ডার গার্টেন - স্কুল ফি ও ট্যালি খাতা</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        bengali: ['"Hind Siliguri"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f0fdf4;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+        }
+        .table-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .table-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-bengali text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top App Header (Visible when logged in) -->
+    <header id="app-header" class="hidden sticky top-0 z-40 bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-md no-print">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('page-home')">
+                <img id="header-logo" src="" alt="Logo" class="w-10 h-10 rounded-full object-cover bg-white p-0.5 border-2 border-emerald-200">
+                <div class="leading-tight">
+                    <h1 id="header-school-name" class="font-bold text-base sm:text-lg">জিনিয়াস কিন্ডার গার্টেন</h1>
+                    <p id="header-role-badge" class="text-[11px] bg-emerald-900/50 text-emerald-100 px-2 py-0.5 rounded-full inline-block"></p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="cloud-sync-indicator" class="hidden sm:inline-flex items-center gap-1 text-[11px] bg-white/15 px-2.5 py-1 rounded-full text-emerald-50">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> <span id="cloud-sync-text">সিঙ্ক</span>
+                </span>
+                <button id="header-hm-btn" onclick="openHeadmasterPortal()" class="hidden px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 transition text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow" title="প্রধান শিক্ষক কন্ট্রোল প্যানেল">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>কন্ট্রোল প্যানেল</span>
+                </button>
+                <button onclick="openNotificationCenter()" class="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 transition text-sm" title="নোটিফিকেশন ও ইতিহাস">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="unread-badge" class="hidden absolute -top-1 -right-1 bg-amber-400 text-slate-900 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button onclick="navigateTo('page-home')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition text-sm" title="হোম">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+                <button onclick="logout()" class="px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 transition text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">লগআউট</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
+
+        <!-- ==================== LOGIN PAGE ==================== -->
+        <section id="page-login" class="fade-in max-w-md mx-auto mt-4 sm:mt-8">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-emerald-100">
+                <div class="bg-gradient-to-br from-emerald-600 to-teal-700 px-6 py-8 text-center text-white">
+                    <div class="relative inline-block mb-3">
+                        <img id="login-logo" src="" alt="School Logo" class="w-24 h-24 rounded-full object-cover bg-white p-1 border-4 border-white/80 shadow-lg mx-auto">
+                    </div>
+                    <h1 id="login-school-name" class="text-2xl sm:text-3xl font-bold tracking-wide">জিনিয়াস কিন্ডার গার্টেন</h1>
+                    <p id="login-school-tagline" class="text-emerald-100 text-sm mt-1">স্বাগতম! শিশুদের জন্য আনন্দদায়ক শিক্ষা</p>
+                </div>
+
+                <div class="p-6">
+                    <h2 class="text-lg font-bold text-slate-700 mb-4 text-center">প্রধান শিক্ষক / অভিভাবক লগইন</h2>
+                    <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">প্রধান শিক্ষকের জিমেইল অথবা অভিভাবকের তথ্য</label>
+                            <div class="relative">
+                                <input type="text" id="login-identifier" placeholder="জিমেইল বা অভিভাবকের তথ্য লিখুন" required
+                                    class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition">
+                                <i class="fa-solid fa-envelope absolute right-3.5 top-3.5 text-slate-400"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">পাসওয়ার্ড</label>
+                            <div class="relative">
+                                <input type="password" id="login-password" placeholder="পাসওয়ার্ড লিখুন" required
+                                    class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition">
+                                <i class="fa-solid fa-lock absolute right-3.5 top-3.5 text-slate-400"></i>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-lg rounded-xl shadow-lg shadow-emerald-200 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-right-to-bracket"></i> Sign In / প্রবেশ করুন
+                        </button>
+                    </form>
+
+                    <div class="mt-6 pt-5 border-t border-slate-200">
+                        <div class="grid grid-cols-1 gap-2.5">
+                            <button type="button" onclick="quickLogin('user')" class="w-full py-3 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-800 font-bold text-sm flex items-center justify-between transition">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-users text-sky-600"></i> অভিভাবক প্রবেশ</span>
+                                <span class="text-[11px] bg-sky-200 px-2 py-0.5 rounded-full">শুধু দেখার জন্য</span>
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-slate-400 text-center mt-3">
+                            প্রধান শিক্ষক অনুমোদিত জিমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করলে পরিবর্তনগুলো রিয়েল-টাইম ডাটাবেসে সেভ হবে এবং সকলে সাথে সাথে দেখতে পারবেন।
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 1: HOME PAGE ==================== -->
+        <section id="page-home" class="hidden fade-in space-y-5">
+            <div class="bg-white rounded-3xl shadow-md border border-emerald-100 p-6 sm:p-8 text-center">
+                <div class="relative inline-block mb-3 group">
+                    <img id="home-logo" src="" alt="School Logo" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover bg-emerald-50 p-1 border-4 border-emerald-500 shadow-lg mx-auto">
+                    <label id="logo-upload-btn" for="logo-file-input" class="hidden absolute bottom-1 right-1 bg-emerald-600 hover:bg-emerald-700 text-white w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shadow-md border-2 border-white" title="লোগো পরিবর্তন করুন">
+                        <i class="fa-solid fa-camera text-sm"></i>
+                    </label>
+                    <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                </div>
+                <p id="logo-edit-hint" class="hidden text-xs text-emerald-600 font-medium mb-1">ক্যামেরা আইকনে ক্লিক করে স্কুলের লোগো পরিবর্তন করতে পারবেন</p>
+                <h1 id="home-school-name" class="text-3xl sm:text-4xl font-bold text-emerald-900">জিনিয়াস কিন্ডার গার্টেন</h1>
+                <p id="home-school-tagline" class="text-slate-600 text-base sm:text-lg mt-2 font-medium">স্বাগতম! শিশুদের জন্য আনন্দদায়ক শিক্ষা</p>
+
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="navigateTo('page-classes')" class="w-full sm:w-auto sm:min-w-[220px] py-4 px-6 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.98] text-white font-bold text-lg sm:text-xl rounded-2xl shadow-lg shadow-emerald-200 transition inline-flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        আমাদের সম্পর্কে
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button id="home-hm-portal-btn" onclick="openHeadmasterPortal()" class="hidden w-full sm:w-auto py-4 px-6 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:scale-[0.98] text-white font-bold text-lg rounded-2xl shadow-lg shadow-amber-200 transition inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-tie text-xl"></i> প্রধান শিক্ষক কন্ট্রোল প্যানেল
+                    </button>
+                    <button id="enable-push-btn" onclick="requestPushPermission()" class="w-full sm:w-auto py-4 px-5 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm rounded-2xl border border-amber-300 transition inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bell"></i> <span id="push-status-text">পুশ নোটিফিকেশন চালু করুন</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notice Board Section -->
+            <div class="bg-white rounded-3xl shadow-md border border-amber-200 overflow-hidden">
+                <div class="bg-amber-50 px-5 py-3.5 border-b border-amber-200 flex items-center justify-between gap-2">
+                    <h2 class="font-bold text-amber-900 text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn text-amber-600"></i> প্রধান শিক্ষকের নোটিশ বোর্ড
+                    </h2>
+                    <button id="add-notice-btn" onclick="openNoticeModal()" class="hidden px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-plus"></i> নতুন নোটিশ
+                    </button>
+                </div>
+                <div id="notices-list" class="p-4 sm:p-5 space-y-3"></div>
+            </div>
+
+            <!-- Minimal Contact Card -->
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex items-center justify-center gap-3 text-sky-900">
+                <div class="w-10 h-10 rounded-full bg-sky-500 text-white flex items-center justify-center shadow">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-sky-700">যোগাযোগ</p>
+                    <p id="home-school-phone" class="text-lg font-bold tracking-wide">০১৯২১৯৬১৭১৭</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HEADMASTER CONTROL PANEL ==================== -->
+        <section id="page-headmaster" class="hidden fade-in space-y-5">
+            <div class="bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-emerald-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="navigateTo('page-home')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-arrow-left"></i> হোম
+                    </button>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">প্রধান শিক্ষক কন্ট্রোল প্যানেল</h2>
+                        <p class="text-xs text-slate-500">পরিবর্তনগুলো রিয়েল-টাইম ডাটাবেসে সেভ হয়ে সকলে সাথে সাথে দেখবেন</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="syncNowFromCloud()" class="px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold border border-sky-200 transition">
+                        <i class="fa-solid fa-rotate"></i> লাইভ সিঙ্ক
+                    </button>
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                        শুধু অ্যাডমিন
+                    </span>
+                </div>
+            </div>
+
+            <!-- 8 Control Panel Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button type="button" onclick="openHmSection('students')" class="bg-slate-100/90 hover:bg-emerald-50/90 active:scale-[0.99] border border-slate-200/90 hover:border-emerald-300 rounded-3xl p-5 sm:p-6 transition flex items-center gap-4 text-left shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-user-group"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-slate-800 leading-snug">শিক্ষার্থী পরিচালনা</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">নতুন ছাত্র যোগ, রোল ও ফি এডিট</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="openHmSection('fees')" class="bg-slate-100/90 hover:bg-emerald-50/90 active:scale-[0.99] border border-slate-200/90 hover:border-emerald-300 rounded-3xl p-5 sm:p-6 transition flex items-center gap-4 text-left shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-slate-800 leading-snug">বেতন ও ফি নিয়ন্ত্রণ</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">প্রধান শিক্ষক কর্তৃক ক্লাসভিত্তিক বেতন, বই ও পরীক্ষার ফি</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="openHmSection('tally')" class="bg-slate-100/90 hover:bg-emerald-50/90 active:scale-[0.99] border border-slate-200/90 hover:border-emerald-300 rounded-3xl p-5 sm:p-6 transition flex items-center gap-4 text-left shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-slate-800 leading-snug">আয়-ব্যয়ের হিসাব</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">শিক্ষক বেতন ও খরচের খাতা পরিচালনা</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="openHmSection('notices')" class="bg-slate-100/90 hover:bg-emerald-50/90 active:scale-[0.99] border border-slate-200/90 hover:border-emerald-300 rounded-3xl p-5 sm:p-6 transition flex items-center gap-4 text-left shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-slate-800 leading-snug">নোটিশ প্রকাশ</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">নতুন নোটিশ প্রকাশ, সম্পাদনা ও মুছা</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="openHmSection('classes')" class="bg-slate-100/90 hover:bg-emerald-50/90 active:scale-[0.99] border border-slate-200/90 hover:border-emerald-300 rounded-3xl p-5 sm:p-6 transition flex items-center gap-4 text-left shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-slate-800 leading-snug">ক্লাস পরিচালনা</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">প্লে থেকে ক্লাস ৫ পর্যন্ত তালিকা ও হিসাব</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="openHmSection('school')" class="bg-slate-100/90 hover:bg-emerald-50/90 active:scale-[0.99] border border-slate-200/90 hover:border-emerald-300 rounded-3xl p-5 sm:p-6 transition flex items-center gap-4 text-left shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-slate-800 leading-snug">স্কুলের লোগো ও তথ্য</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">লোগো, স্কুলের নাম, স্লোগান ও ফোন</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="openHmSection('notifications')" class="bg-slate-100/90 hover:bg-emerald-50/90 active:scale-[0.99] border border-slate-200/90 hover:border-emerald-300 rounded-3xl p-5 sm:p-6 transition flex items-center gap-4 text-left shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-slate-800 leading-snug">নোটিফিকেশন</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">নোটিফিকেশন ইতিহাস ও পুশ অ্যালার্ট</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="openHmSection('security')" class="bg-slate-100/90 hover:bg-emerald-50/90 active:scale-[0.99] border border-slate-200/90 hover:border-emerald-300 rounded-3xl p-5 sm:p-6 transition flex items-center gap-4 text-left shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-slate-800 leading-snug">নিরাপত্তা ও পাসওয়ার্ড</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">লগইন পাসওয়ার্ড, হিসাব PIN ও ডাটাবেস স্ট্যাটাস</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Interactive Workspace Panel -->
+            <div id="hm-workspace" class="bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h3 id="hm-workspace-title" class="text-lg font-bold text-emerald-900">শিক্ষার্থী পরিচালনা</h3>
+                    <span class="text-xs text-slate-400">প্রধান শিক্ষক নিয়ন্ত্রণ</span>
+                </div>
+
+                <!-- Sub-panel A: শিক্ষার্থী পরিচালনা -->
+                <div id="hm-pane-students" class="hm-pane space-y-3">
+                    <p class="text-xs text-slate-600">ক্লাস নির্বাচন করে নতুন শিক্ষার্থী যোগ করুন অথবা ওই ক্লাসের শিক্ষার্থীদের ফি এডিট করতে তালিকা খুলুন।</p>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <select id="hm-student-class-select" class="flex-1 p-3 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50"></select>
+                        <button onclick="hmOpenAddStudentForSelectedClass()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-user-plus"></i> নতুন শিক্ষার্থী যোগ
+                        </button>
+                        <button onclick="hmGoToSelectedClassFees()" class="px-5 py-3 bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-table-list"></i> তালিকা ও এডিট
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-panel B: বেতন ও ফি নিয়ন্ত্রণ -->
+                <div id="hm-pane-fees" class="hm-pane hidden space-y-3">
+                    <p class="text-xs text-slate-600">প্রধান শিক্ষক যে ক্লাসের বেতন, বইয়ের টাকা বা পরীক্ষার ফি নির্ধারণ করবেন, এখানে তা বসিয়ে সংরক্ষণ করুন।</p>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <select id="hm-fee-class-select" onchange="loadHmFeeForm()" class="flex-1 p-3 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50"></select>
+                        <button onclick="saveHmClassFees()" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> ফি সংরক্ষণ
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">মাসিক বেতন (৳)</label>
+                            <input type="number" id="hm-set-monthly" min="0" class="w-full p-2.5 rounded-xl border border-indigo-200 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">ভর্তি ফি (৳)</label>
+                            <input type="number" id="hm-set-admission" min="0" class="w-full p-2.5 rounded-xl border border-indigo-200 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">বইয়ের টাকা (৳)</label>
+                            <input type="number" id="hm-set-book" min="0" class="w-full p-2.5 rounded-xl border border-indigo-200 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">১ম সাময়িক (৳)</label>
+                            <input type="number" id="hm-set-exam1" min="0" class="w-full p-2.5 rounded-xl border border-indigo-200 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">২য় সাময়িক (৳)</label>
+                            <input type="number" id="hm-set-exam2" min="0" class="w-full p-2.5 rounded-xl border border-indigo-200 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">৩য় সাময়িক (৳)</label>
+                            <input type="number" id="hm-set-exam3" min="0" class="w-full p-2.5 rounded-xl border border-indigo-200 text-sm font-bold">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-panel C: আয়-ব্যয়ের হিসাব -->
+                <div id="hm-pane-tally" class="hm-pane hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
+                        <div class="text-sm font-bold text-emerald-950">
+                            মোট আয়: <span id="hm-quick-income" class="text-emerald-700">৳ 0</span> |
+                            মোট ব্যয়: <span id="hm-quick-expense" class="text-rose-600">৳ 0</span>
+                        </div>
+                        <button onclick="navigateTo('page-tally')" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold rounded-xl shadow">
+                            সম্পূর্ণ ট্যালি খাতা খুলুন <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs font-bold text-slate-700">দ্রুত শিক্ষকের বেতন প্রদান:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                        <input type="text" id="hm-salary-teacher" placeholder="শিক্ষকের নাম" class="p-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                        <select id="hm-salary-month" class="p-2.5 rounded-xl border border-slate-300 text-sm font-semibold"></select>
+                        <input type="number" id="hm-salary-amount" min="1" placeholder="বেতনের টাকা (৳)" class="p-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+                        <input type="date" id="hm-salary-date" class="p-2.5 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <button onclick="hmPayTeacherSalary()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold rounded-xl shadow inline-flex items-center gap-2">
+                        <i class="fa-solid fa-money-bill-transfer"></i> বেতন প্রদান ও সংরক্ষণ
+                    </button>
+                </div>
+
+                <!-- Sub-panel D: নোটিশ প্রকাশ -->
+                <div id="hm-pane-notices" class="hm-pane hidden space-y-3">
+                    <input type="text" id="hm-notice-title" placeholder="নোটিশের শিরোনাম" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                    <textarea id="hm-notice-body" rows="2" placeholder="নোটিশের বিস্তারিত লিখুন..." class="w-full p-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="hmPublishNotice()" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold rounded-xl shadow inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-paper-plane"></i> নোটিশ প্রকাশ
+                        </button>
+                        <button onclick="navigateTo('page-home')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-xl">
+                            নোটিশ বোর্ডে দেখুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-panel E: ক্লাস পরিচালনা -->
+                <div id="hm-pane-classes" class="hm-pane hidden space-y-3">
+                    <p class="text-xs text-slate-600">যেকোনো ক্লাসে গিয়ে শিক্ষার্থী ও ফি পরিচালনা করুন অথবা ক্লাস তালিকা খুলুন।</p>
+                    <button onclick="navigateTo('page-classes')" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow inline-flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap"></i> ক্লাসের তালিকা পাতা খুলুন
+                    </button>
+                </div>
+
+                <!-- Sub-panel F: স্কুলের লোগো ও তথ্য -->
+                <div id="hm-pane-school" class="hm-pane hidden space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">স্কুলের নাম</label>
+                            <input type="text" id="hm-school-name-input" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">স্লোগান / পরিচিতি</label>
+                            <input type="text" id="hm-school-tagline-input" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">যোগাযোগের নাম্বার</label>
+                            <input type="text" id="hm-school-phone-input" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="saveSchoolInfoFromHm()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow">
+                            <i class="fa-solid fa-floppy-disk"></i> তথ্য সংরক্ষণ
+                        </button>
+                        <label for="logo-file-input" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold rounded-xl border border-slate-300 cursor-pointer inline-flex items-center gap-2">
+                            <i class="fa-solid fa-camera"></i> নতুন লোগো আপলোড
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Sub-panel G: নোটিফিকেশন -->
+                <div id="hm-pane-notifications" class="hm-pane hidden space-y-3">
+                    <p class="text-xs text-slate-600">প্রকাশিত নোটিশ ও সিস্টেম নোটিফিকেশনের ইতিহাস দেখুন বা পুশ নোটিফিকেশন চালু করুন।</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openNotificationCenter()" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold rounded-xl shadow inline-flex items-center gap-2">
+                            <i class="fa-solid fa-bell"></i> নোটিফিকেশন ইতিহাস খুলুন
+                        </button>
+                        <button onclick="requestPushPermission()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold rounded-xl border border-slate-300">
+                            পুশ পারমিশন পরীক্ষা
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-panel H: নিরাপত্তা ও পাসওয়ার্ড -->
+                <div id="hm-pane-security" class="hm-pane hidden space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2">
+                            <p class="text-xs font-bold text-slate-800">প্রধান শিক্ষক লগইন পাসওয়ার্ড পরিবর্তন</p>
+                            <input type="text" id="hm-new-admin-pass" placeholder="নতুন পাসওয়ার্ড লিখুন" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+                            <button onclick="saveNewAdminPassword()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">
+                                পাসওয়ার্ড আপডেট
+                            </button>
+                        </div>
+                        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2">
+                            <p class="text-xs font-bold text-slate-800">হিসাব খাতার গোপন PIN পরিবর্তন</p>
+                            <input type="text" id="hm-quick-pin-input" maxlength="8" placeholder="নতুন PIN (যেমন: 1234)" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+                            <button onclick="savePinFromHm()" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl">
+                                PIN আপডেট
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50/70 p-3.5 rounded-2xl border border-sky-200 space-y-2">
+                        <p class="text-xs font-bold text-sky-950">Firebase Realtime Database লাইভ সিঙ্ক</p>
+                        <p class="text-xs text-slate-600">ডাটাবেস URL: <span class="font-mono font-semibold text-sky-900">https://enius-kinder-garten-default-rtdb.firebaseio.com/</span></p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button onclick="syncNowFromCloud()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl">
+                                এখনই লাইভ সিঙ্ক যাচাই করুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: CLASS SERIAL PAGE ==================== -->
+        <section id="page-classes" class="hidden fade-in space-y-5">
+            <div class="flex items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-emerald-100">
+                <button onclick="navigateTo('page-home')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> হোম
+                </button>
+                <h2 class="text-xl sm:text-2xl font-bold text-emerald-900 text-center flex-1">ক্লাসের তালিকা</h2>
+                <div class="w-16 hidden sm:block"></div>
+            </div>
+
+            <div id="classes-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+
+            <div class="pt-4">
+                <button onclick="openPinModal()" class="w-full py-4 sm:py-5 px-6 bg-gradient-to-r from-slate-800 to-slate-900 hover:from-slate-900 hover:to-black active:scale-[0.99] text-white font-bold text-xl rounded-2xl shadow-xl flex items-center justify-center gap-3 transition border-2 border-amber-400/70">
+                    <i class="fa-solid fa-lock text-amber-400 text-2xl"></i>
+                    হিসাব খাতা (লক করা)
+                    <i class="fa-solid fa-calculator text-emerald-400"></i>
+                </button>
+                <p class="text-center text-xs text-slate-500 mt-2">
+                    <i class="fa-solid fa-shield-halved"></i> অনুমোদিত গোপন পিন (PIN) যাচাইয়ের মাধ্যমে হিসাব খাতা খোলা যাবে।
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: STUDENT FEE INFORMATION ==================== -->
+        <section id="page-fees" class="hidden fade-in space-y-4">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="navigateTo('page-classes')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-arrow-left"></i> ক্লাস
+                    </button>
+                    <div>
+                        <h2 id="fee-class-title" class="text-xl sm:text-2xl font-bold text-emerald-900">ক্লাস ৫</h2>
+                        <p class="text-xs text-slate-500">শিক্ষার্থীদের ফি ও বকেয়া হিসাব</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="toggle-settings-btn" onclick="toggleFeeSettings()" class="hidden px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-xs sm:text-sm rounded-xl flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-gear"></i> ফি নির্ধারণ
+                    </button>
+                    <button id="add-student-btn" onclick="openAddStudentModal()" class="hidden px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-user-plus"></i> নতুন শিক্ষার্থী
+                    </button>
+                </div>
+            </div>
+
+            <!-- Headmaster Fee Settings Panel -->
+            <div id="fee-settings-panel" class="hidden bg-indigo-50 border border-indigo-200 rounded-2xl p-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-indigo-900 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders"></i> <span id="settings-class-name"></span> - ফি নির্ধারণ (প্রধান শিক্ষক)
+                    </h3>
+                    <button onclick="toggleFeeSettings()" class="text-indigo-500 hover:text-indigo-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-800 mb-1">ডিফল্ট মাসিক বেতন (৳)</label>
+                        <div class="flex gap-1">
+                            <input type="number" id="set-monthly" min="0" class="w-full p-2 rounded-lg border border-indigo-200 text-sm font-bold">
+                            <button type="button" onclick="applyDefaultMonthlyToAllMonths()" title="সব মাসে একই বেতন বসান" class="px-2 bg-indigo-200 hover:bg-indigo-300 text-indigo-900 rounded-lg text-xs font-bold shrink-0">সব মাসে</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-800 mb-1">ভর্তি ফি (৳)</label>
+                        <input type="number" id="set-admission" min="0" class="w-full p-2 rounded-lg border border-indigo-200 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-800 mb-1">বইয়ের টাকা (৳)</label>
+                        <input type="number" id="set-book" min="0" class="w-full p-2 rounded-lg border border-indigo-200 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-800 mb-1">প্রথম সাময়িক (৳)</label>
+                        <input type="number" id="set-exam1" min="0" class="w-full p-2 rounded-lg border border-indigo-200 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-800 mb-1">দ্বিতীয় সাময়িক (৳)</label>
+                        <input type="number" id="set-exam2" min="0" class="w-full p-2 rounded-lg border border-indigo-200 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-800 mb-1">তৃতীয় সাময়িক (৳)</label>
+                        <input type="number" id="set-exam3" min="0" class="w-full p-2 rounded-lg border border-indigo-200 text-sm font-bold">
+                    </div>
+                </div>
+
+                <div class="bg-white/80 border border-indigo-200 rounded-xl p-3">
+                    <p class="text-xs font-bold text-indigo-900 mb-2">
+                        <i class="fa-solid fa-calendar-check"></i> আলাদা আলাদা মাসের ফিক্সড বেতন নির্ধারণ করুন
+                    </p>
+                    <div id="set-monthly-per-month-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2"></div>
+                </div>
+
+                <button onclick="saveClassFeeSettings()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow transition">
+                    <i class="fa-solid fa-floppy-disk"></i> ফি সংরক্ষণ করুন
+                </button>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">মোট শিক্ষার্থী</p>
+                        <p id="sum-total-students" class="text-2xl font-bold text-slate-800">0</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-emerald-700 font-semibold">মোট আদায়</p>
+                        <p id="sum-total-collected" class="text-2xl font-bold text-emerald-700">৳ 0</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-amber-700 font-semibold">আংশিক পরিশোধ</p>
+                        <p id="sum-partial-count" class="text-2xl font-bold text-amber-600">0</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-rose-200 shadow-sm flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-rose-700 font-semibold">মোট বকেয়া (Due)</p>
+                        <p id="sum-total-due" class="text-2xl font-bold text-rose-600">৳ 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Separate 12 Months + 3 Exams + Admission/Book Tabs -->
+            <div id="fee-tabs-container" class="bg-white p-3 rounded-2xl shadow-sm border-2 border-rose-400/80 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-calendar-days text-emerald-600"></i> বারো মাস (আলাদা আলাদা বাটন)
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="toggleFlexibleSelectMode()" id="flexible-select-toggle-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
+                            <i class="fa-solid fa-layer-group"></i> যেকোনো কম্বিনেশন নির্বাচন
+                        </button>
+                        <button type="button" onclick="clearFlexibleSelection()" id="clear-flex-btn" class="hidden px-2 py-1 rounded-lg text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-700 transition">
+                            রিসেট
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1.5">
+                    <button onclick="handleItemTabClick('m-0')" id="tab-m-0" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">জানুয়ারি</button>
+                    <button onclick="handleItemTabClick('m-1')" id="tab-m-1" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">ফেব্রুয়ারি</button>
+                    <button onclick="handleItemTabClick('m-2')" id="tab-m-2" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">মার্চ</button>
+                    <button onclick="handleItemTabClick('m-3')" id="tab-m-3" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">এপ্রিল</button>
+                    <button onclick="handleItemTabClick('m-4')" id="tab-m-4" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">মে</button>
+                    <button onclick="handleItemTabClick('m-5')" id="tab-m-5" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">জুন</button>
+                    <button onclick="handleItemTabClick('m-6')" id="tab-m-6" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">জুলাই</button>
+                    <button onclick="handleItemTabClick('m-7')" id="tab-m-7" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">আগস্ট</button>
+                    <button onclick="handleItemTabClick('m-8')" id="tab-m-8" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">সেপ্টেম্বর</button>
+                    <button onclick="handleItemTabClick('m-9')" id="tab-m-9" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">অক্টোবর</button>
+                    <button onclick="handleItemTabClick('m-10')" id="tab-m-10" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">নভেম্বর</button>
+                    <button onclick="handleItemTabClick('m-11')" id="tab-m-11" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">ডিসেম্বর</button>
+                </div>
+
+                <div class="pt-1.5 border-t border-slate-100">
+                    <span class="block text-xs font-bold text-purple-900 mb-1.5">
+                        <i class="fa-solid fa-file-pen text-purple-600"></i> তিনটি পরীক্ষা, ভর্তি ও বই (আলাদা আলাদা বাটন)
+                    </span>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                        <button onclick="handleItemTabClick('exam1')" id="tab-exam1" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">প্রথম সাময়িক</button>
+                        <button onclick="handleItemTabClick('exam2')" id="tab-exam2" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">দ্বিতীয় সাময়িক</button>
+                        <button onclick="handleItemTabClick('exam3')" id="tab-exam3" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">তৃতীয় সাময়িক</button>
+                        <button onclick="handleItemTabClick('admission')" id="tab-admission" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">ভর্তি ফি</button>
+                        <button onclick="handleItemTabClick('book')" id="tab-book" class="fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition">বইয়ের টাকা</button>
+                    </div>
+                </div>
+
+                <div id="selected-items-banner" class="hidden bg-teal-50 border border-teal-200 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="font-bold text-teal-900">
+                        নির্বাচিত খাতসমূহ: <span id="selected-items-names" class="text-teal-700"></span>
+                    </div>
+                    <div class="font-bold text-emerald-800">
+                        নির্বাচিত খাতের মোট নির্ধারিত ফি (জনপ্রতি): <span id="selected-items-total-fee">৳ 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Fee Table -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto table-scroll">
+                    <table class="w-full text-left border-collapse min-w-[540px]">
+                        <thead id="fee-table-head" class="bg-emerald-700 text-white text-sm"></thead>
+                        <tbody id="fee-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
+                    </table>
+                </div>
+                <div class="bg-slate-50 p-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+                    <div class="flex flex-wrap gap-3">
+                        <span class="flex items-center gap-1.5 text-emerald-700"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> সম্পূর্ণ পরিশোধ (Paid)</span>
+                        <span class="flex items-center gap-1.5 text-amber-700"><span class="w-3 h-3 rounded-full bg-amber-400"></span> আংশিক পরিশোধ (Partial)</span>
+                        <span class="flex items-center gap-1.5 text-rose-700"><span class="w-3 h-3 rounded-full bg-rose-500"></span> পরিশোধ হয়নি (Unpaid)</span>
+                    </div>
+                    <span id="readonly-hint" class="text-slate-500 italic"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: TALLY KHATA ==================== -->
+        <section id="page-tally" class="hidden fade-in space-y-5">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-100 flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex items-center gap-3">
+                    <button onclick="navigateTo('page-classes')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-arrow-left"></i> ক্লাস
+                    </button>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-emerald-900">ট্যালি খাতা (হিসাব খাতা)</h2>
+                        <p id="tally-subtitle" class="text-xs text-slate-500">স্কুলের আয়-ব্যয়ের হিসাব</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="change-pin-btn" onclick="openChangePinModal()" class="hidden px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs sm:text-sm rounded-xl flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-key"></i> পিন পরিবর্তন
+                    </button>
+                    <button onclick="window.print()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-print"></i> প্রিন্ট
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-md">
+                    <div class="flex items-center justify-between">
+                        <p class="text-emerald-100 font-semibold text-sm">মোট আয় (Total Income)</p>
+                        <i class="fa-solid fa-wallet text-2xl text-emerald-200"></i>
+                    </div>
+                    <p id="tally-total-income" class="text-3xl sm:text-4xl font-bold mt-2">৳ 0</p>
+                    <p class="text-[11px] text-emerald-100 mt-1">সকল ক্লাসের আদায়কৃত ছাত্র ফি থেকে অটো যোগ</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-rose-500 to-red-600 text-white rounded-2xl p-5 shadow-md">
+                    <div class="flex items-center justify-between">
+                        <p class="text-rose-100 font-semibold text-sm">মোট ব্যয় (Total Expense)</p>
+                        <i class="fa-solid fa-receipt text-2xl text-rose-200"></i>
+                    </div>
+                    <p id="tally-total-expense" class="text-3xl sm:text-4xl font-bold mt-2">৳ 0</p>
+                    <p class="text-[11px] text-rose-100 mt-1">৫টি খরচের খাতের মোট যোগফল</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-sky-600 to-indigo-700 text-white rounded-2xl p-5 shadow-md">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sky-100 font-semibold text-sm">অবশিষ্ট ব্যালেন্স (Balance)</p>
+                        <i class="fa-solid fa-scale-balanced text-2xl text-sky-200"></i>
+                    </div>
+                    <p id="tally-balance" class="text-3xl sm:text-4xl font-bold mt-2">৳ 0</p>
+                    <p class="text-[11px] text-sky-100 mt-1">মোট আয় - মোট ব্যয়</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-4 sm:p-6">
+                <h3 id="expense-section-heading" class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-rose-500"></i> খরচের খাতসমূহ
+                </h3>
+                <div id="expense-categories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
+        <p>© ২০২৬ জিনিয়াস কিন্ডার গার্টেন | স্কুল ফি ম্যানেজমেন্ট ও ট্যালি খাতা</p>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal 1: Lock PIN Modal -->
+    <div id="modal-pin" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in">
+            <div class="text-center mb-4">
+                <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-2">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">হিসাব খাতা লক করা</h3>
+                <p class="text-xs text-slate-500 mt-1">প্রবেশ করতে গোপন পিন (PIN) নম্বর দিন</p>
+            </div>
+            <input type="password" id="pin-input" maxlength="8" placeholder="পিন লিখুন"
+                class="w-full text-center text-2xl tracking-widest py-3 rounded-xl border-2 border-slate-300 focus:border-emerald-500 outline-none mb-3">
+            <p id="pin-error" class="hidden text-rose-600 text-xs font-bold text-center mb-3">ভুল পিন! আবার চেষ্টা করুন।</p>
+            <div class="flex gap-2">
+                <button onclick="closeModal('modal-pin')" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">বাতিল</button>
+                <button onclick="verifyPin()" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow">প্রবেশ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Notice Modal (Headmaster: Add/Edit) -->
+    <div id="modal-notice" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <h3 id="notice-modal-title" class="text-xl font-bold text-slate-800 mb-4">নতুন নোটিশ প্রকাশ করুন</h3>
+            <input type="hidden" id="notice-edit-id">
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-600 mb-1">নোটিশের শিরোনাম</label>
+                    <input type="text" id="notice-title" placeholder="যেমন: ভর্তি বিজ্ঞপ্তি" class="w-full p-3 rounded-xl border border-slate-300 focus:border-amber-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-600 mb-1">বিস্তারিত লেখা</label>
+                    <textarea id="notice-body" rows="4" placeholder="নোটিশের বিস্তারিত এখানে লিখুন..." class="w-full p-3 rounded-xl border border-slate-300 focus:border-amber-500 outline-none"></textarea>
+                </div>
+            </div>
+            <div class="flex gap-2 mt-5">
+                <button onclick="closeModal('modal-notice')" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">বাতিল</button>
+                <button onclick="saveNotice()" class="flex-1 py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow">সংরক্ষণ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Student Add / Edit Modal (Headmaster Only) -->
+    <div id="modal-student" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl fade-in my-8">
+            <div class="flex items-center justify-between mb-4 border-b pb-3">
+                <h3 id="student-modal-title" class="text-xl font-bold text-emerald-900">শিক্ষার্থীর ফি এডিট</h3>
+                <button onclick="closeModal('modal-student')" class="text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="edit-student-id">
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">শিক্ষার্থীর নাম</label>
+                    <input type="text" id="edit-student-name" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">রোল নং</label>
+                    <input type="text" id="edit-student-roll" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold">
+                </div>
+            </div>
+
+            <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3 mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-900">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> দ্রুত পূরণ:
+                </span>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="fillSelectedActiveItemsWithFullFee()" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold rounded-lg transition">
+                        নির্বাচিত খাত পূর্ণ করুন
+                    </button>
+                    <button type="button" onclick="fillAllMonthsWithFixedFee()" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-lg transition">
+                        সব মাস পূর্ণ করুন
+                    </button>
+                    <button type="button" onclick="clearAllFeeInputsInModal()" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold rounded-lg transition">
+                        সব শূন্য করুন
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-sky-50 p-3 rounded-2xl mb-3 border border-sky-100">
+                <p class="text-xs font-bold text-sky-800 mb-2">ভর্তি ও বইয়ের ফি (৳)</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">
+                            ভর্তি ফি <span id="hint-admission" class="text-sky-700"></span>
+                        </label>
+                        <div class="flex gap-1">
+                            <input type="number" id="edit-admission" min="0" class="w-full p-2 rounded-lg border border-sky-200 font-bold">
+                            <button type="button" onclick="setSingleFieldFull('edit-admission', 'admission')" class="px-2 bg-sky-200 hover:bg-sky-300 text-sky-900 rounded-lg text-[11px] font-bold shrink-0">পূর্ণ</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">
+                            বইয়ের টাকা <span id="hint-book" class="text-sky-700"></span>
+                        </label>
+                        <div class="flex gap-1">
+                            <input type="number" id="edit-book" min="0" class="w-full p-2 rounded-lg border border-sky-200 font-bold">
+                            <button type="button" onclick="setSingleFieldFull('edit-book', 'book')" class="px-2 bg-sky-200 hover:bg-sky-300 text-sky-900 rounded-lg text-[11px] font-bold shrink-0">পূর্ণ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-purple-50 p-3 rounded-2xl mb-3 border border-purple-100">
+                <p class="text-xs font-bold text-purple-800 mb-2">পরীক্ষার ফি (৳)</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">
+                            প্রথম সাময়িক <span id="hint-exam1" class="text-purple-700"></span>
+                        </label>
+                        <div class="flex gap-1">
+                            <input type="number" id="edit-exam1" min="0" class="w-full p-2 rounded-lg border border-purple-200 font-bold text-sm">
+                            <button type="button" onclick="setSingleFieldFull('edit-exam1', 'exam1')" class="px-2 bg-purple-200 hover:bg-purple-300 text-purple-900 rounded-lg text-[11px] font-bold shrink-0">পূর্ণ</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">
+                            দ্বিতীয় সাময়িক <span id="hint-exam2" class="text-purple-700"></span>
+                        </label>
+                        <div class="flex gap-1">
+                            <input type="number" id="edit-exam2" min="0" class="w-full p-2 rounded-lg border border-purple-200 font-bold text-sm">
+                            <button type="button" onclick="setSingleFieldFull('edit-exam2', 'exam2')" class="px-2 bg-purple-200 hover:bg-purple-300 text-purple-900 rounded-lg text-[11px] font-bold shrink-0">পূর্ণ</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">
+                            তৃতীয় সাময়িক <span id="hint-exam3" class="text-purple-700"></span>
+                        </label>
+                        <div class="flex gap-1">
+                            <input type="number" id="edit-exam3" min="0" class="w-full p-2 rounded-lg border border-purple-200 font-bold text-sm">
+                            <button type="button" onclick="setSingleFieldFull('edit-exam3', 'exam3')" class="px-2 bg-purple-200 hover:bg-purple-300 text-purple-900 rounded-lg text-[11px] font-bold shrink-0">পূর্ণ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-emerald-50 p-3 rounded-2xl mb-4 border border-emerald-100">
+                <p class="text-xs font-bold text-emerald-800 mb-2">মাসিক বেতন (জানুয়ারি - ডিসেম্বর)</p>
+                <div id="edit-months-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+                <button id="delete-student-btn" onclick="deleteStudent()" class="px-4 py-2.5 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold rounded-xl text-sm">
+                    <i class="fa-solid fa-trash"></i> মুছে ফেলুন
+                </button>
+                <div class="flex-1 flex gap-2 justify-end">
+                    <button onclick="closeModal('modal-student')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">বাতিল</button>
+                    <button onclick="saveStudent()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow">সংরক্ষণ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Expense Category Detail -->
+    <div id="modal-expense" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl fade-in my-8">
+            <div class="flex items-center justify-between mb-4 border-b pb-3">
+                <h3 id="expense-modal-title" class="text-xl font-bold text-slate-800">খরচের বিবরণ</h3>
+                <button onclick="closeModal('modal-expense')" class="text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="expense-cat-key">
+
+            <div id="expense-add-form" class="hidden bg-slate-50 p-3.5 rounded-2xl border border-slate-200 mb-4 space-y-2.5">
+                <p class="text-xs font-bold text-slate-700">নতুন খরচ যোগ করুন</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label id="expense-label-field" class="block text-[11px] font-semibold text-slate-600 mb-1">বিবরণ / নাম</label>
+                        <input type="text" id="expense-input-label" placeholder="বিবরণ লিখুন" class="w-full p-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                    <div id="expense-month-wrapper" class="hidden">
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">মাস</label>
+                        <select id="expense-input-month" class="w-full p-2 rounded-lg border border-slate-300 text-sm"></select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">টাকার পরিমাণ (৳)</label>
+                        <input type="number" id="expense-input-amount" min="1" placeholder="0" class="w-full p-2 rounded-lg border border-slate-300 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">তারিখ</label>
+                        <input type="date" id="expense-input-date" class="w-full p-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                </div>
+                <button onclick="addExpenseEntry()" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm rounded-xl shadow transition">
+                    <i class="fa-solid fa-plus"></i> খরচ যোগ করুন
+                </button>
+            </div>
+
+            <div id="expense-entries-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Change Lock PIN (Headmaster Only) -->
+    <div id="modal-change-pin" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in">
+            <h3 class="text-lg font-bold text-slate-800 mb-3">হিসাব খাতার পিন পরিবর্তন</h3>
+            <input type="password" id="new-pin-input" maxlength="8" placeholder="নতুন গোপন পিন লিখুন"
+                class="w-full p-3 rounded-xl border border-slate-300 focus:border-amber-500 outline-none font-bold text-center text-lg mb-4">
+            <div class="flex gap-2">
+                <button onclick="closeModal('modal-change-pin')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">বাতিল</button>
+                <button onclick="saveNewPin()" class="flex-1 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow">সংরক্ষণ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Notification Center & History -->
+    <div id="modal-notifications" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl fade-in my-8">
+            <div class="flex items-center justify-between mb-4 border-b pb-3">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-bell text-amber-500"></i> নোটিফিকেশন ও ইতিহাস
+                </h3>
+                <button onclick="closeModal('modal-notifications')" class="text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="notification-history-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+            <div class="mt-4 pt-3 border-t flex justify-between items-center">
+                <button id="clear-notif-btn" onclick="clearNotificationHistory()" class="hidden text-xs font-bold text-rose-600 hover:underline">ইতিহাস মুছুন</button>
+                <button onclick="closeModal('modal-notifications')" class="ml-auto px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Realtime Database SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <script>
+        // ==================== FIREBASE REALTIME DATABASE CONFIG ====================
+        const firebaseConfig = {
+            apiKey: "AIzaSyCDdYdkSIsm2dBJe_voSDwqcmzS8mVTtI0",
+            authDomain: "enius-kinder-garten.firebaseapp.com",
+            databaseURL: "https://enius-kinder-garten-default-rtdb.firebaseio.com",
+            projectId: "enius-kinder-garten",
+            storageBucket: "enius-kinder-garten.firebasestorage.app",
+            messagingSenderId: "728667009152",
+            appId: "1:728667009152:web:f285017ffe0ca8db1bf665",
+            measurementId: "G-4BP2KZ72N4"
+        };
+
+        const FIREBASE_DB_PATH = 'genius_kindergarten_live_state';
+        let rtdbRef = null;
+        let isApplyingRemoteUpdate = false;
+
+        const STORAGE_KEY = 'genius_kindergarten_online_v2';
+        const SESSION_KEY = 'genius_kindergarten_hm_session_v2';
+
+        const DEFAULT_HM_EMAIL = 'abusalek123mondol123@gmail.com';
+        const DEFAULT_HM_PASS = 'abusalek123mondol';
+
+        const DEFAULT_LOGO_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="58" fill="#ffffff" stroke="#059669" stroke-width="4"/>
+                <circle cx="60" cy="60" r="48" fill="#ecfdf5" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
+                <path d="M60 22 L64 33 L76 33 L66 40 L70 51 L60 44 L50 51 L54 40 L44 33 L56 33 Z" fill="#f59e0b"/>
+                <path d="M35 60 Q48 54 60 62 Q72 54 85 60 L85 84 Q72 78 60 86 Q48 78 35 84 Z" fill="#059669"/>
+                <path d="M60 62 L60 86" stroke="#ffffff" stroke-width="2"/>
+                <text x="60" y="102" font-size="11" font-weight="bold" text-anchor="middle" fill="#065f46" font-family="sans-serif">GENIUS KG</text>
+            </svg>
+        `);
+
+        const CLASSES = [
+            { id: 'play', name: 'প্লে', icon: 'fa-pencil', color: 'from-orange-400 to-amber-500' },
+            { id: 'nursery', name: 'নার্সারি', icon: 'fa-baby', color: 'from-pink-400 to-rose-500' },
+            { id: 'class1', name: 'ক্লাস ১', icon: 'fa-book', color: 'from-blue-500 to-indigo-600' },
+            { id: 'class2', name: 'ক্লাস ২', icon: 'fa-book-open', color: 'from-teal-500 to-emerald-600' },
+            { id: 'class3', name: 'ক্লাস ৩', icon: 'fa-graduation-cap', color: 'from-amber-500 to-orange-600' },
+            { id: 'class4', name: 'ক্লাস ৪', icon: 'fa-star', color: 'from-violet-500 to-purple-600' },
+            { id: 'class5', name: 'ক্লাস ৫', icon: 'fa-award', color: 'from-emerald-600 to-green-700' },
+        ];
+
+        const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+
+        const EXPENSE_CATEGORIES = [
+            { key: 'salary', name: 'শিক্ষকদের বেতন', icon: 'fa-chalkboard-user', color: 'text-indigo-600 bg-indigo-100', bar: 'bg-indigo-600', labelField: 'শিক্ষকের নাম' },
+            { key: 'books', name: 'বই কেনার খরচ', icon: 'fa-book-open-reader', color: 'text-amber-600 bg-amber-100', bar: 'bg-amber-500', labelField: 'বিবরণ' },
+            { key: 'chalk', name: 'চক ও পেন্সিল', icon: 'fa-pen-nib', color: 'text-emerald-600 bg-emerald-100', bar: 'bg-emerald-500', labelField: 'সামগ্রীর বিবরণ' },
+            { key: 'rent', name: 'ভাড়ার হিসাব', icon: 'fa-building', color: 'text-sky-600 bg-sky-100', bar: 'bg-sky-500', labelField: 'মাস/বিবরণ' },
+            { key: 'other', name: 'অন্যান্য হিসাব', icon: 'fa-ellipsis', color: 'text-rose-600 bg-rose-100', bar: 'bg-rose-500', labelField: 'খরচের বিবরণ' },
+        ];
+
+        function makeMonthlyFeeMap(fee) {
+            return Array(12).fill(Number(fee) || 0);
+        }
+
+        function createEmptyClassSetting() {
+            return {
+                monthly: 0,
+                monthlyFees: makeMonthlyFeeMap(0),
+                admission: 0,
+                book: 0,
+                exam1: 0,
+                exam2: 0,
+                exam3: 0
+            };
+        }
+
+        function createInitialState() {
+            const emptyMonths = () => Array(12).fill(0);
+            const classSettings = {};
+            CLASSES.forEach(c => {
+                classSettings[c.id] = createEmptyClassSetting();
+            });
+
+            return {
+                updatedAt: 0,
+                schoolInfo: {
+                    name: 'জিনিয়াস কিন্ডার গার্টেন',
+                    tagline: 'স্বাগতম! শিশুদের জন্য আনন্দদায়ক শিক্ষা',
+                    phone: '০১৯২১৯৬১৭১৭'
+                },
+                auth: {
+                    email: DEFAULT_HM_EMAIL,
+                    password: DEFAULT_HM_PASS
+                },
+                logo: DEFAULT_LOGO_SVG,
+                pin: '1234',
+                unreadNotifications: 1,
+                notificationHistory: [
+                    { id: 'nh1', title: 'স্বাগতম!', body: 'জিনিয়াস কিন্ডার গার্টেন পোর্টালে আপনাকে স্বাগতম। প্রধান শিক্ষক নতুন তথ্য দিলে এখানে দেখা যাবে।', date: '২০২৬-০১-০১' }
+                ],
+                notices: [
+                    { id: 'n1', title: 'ভর্তি বিজ্ঞপ্তি ২০২৬', body: 'প্লে থেকে ক্লাস ৫ পর্যন্ত নতুন শিক্ষার্থী ভর্তি চলছে। আগ্রহী অভিভাবকগণ অফিস চলাকালীন যোগাযোগ করুন।', date: '২০২৬-০১-০৫' },
+                    { id: 'n2', title: 'মাসিক বেতন পরিশোধ সংক্রান্ত', body: 'সকল শিক্ষার্থীকে প্রতি মাসের ১০ তারিখের মধ্যে মাসিক বেতন পরিশোধ করার জন্য অনুরোধ করা হলো।', date: '২০২৬-০১-১০' }
+                ],
+                classSettings,
+                students: {
+                    play: [
+                        { id: 's-p1', name: 'আয়ান', roll: '01', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                        { id: 's-p2', name: 'তাসনিম', roll: '02', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                    ],
+                    nursery: [
+                        { id: 's-n1', name: 'সামিয়া', roll: '01', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                    ],
+                    class1: [
+                        { id: 's-11', name: 'রাকিব', roll: '01', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                    ],
+                    class2: [
+                        { id: 's-21', name: 'নুসরাত', roll: '01', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                    ],
+                    class3: [
+                        { id: 's-31', name: 'তানভীর', roll: '01', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                    ],
+                    class4: [
+                        { id: 's-41', name: 'মাহি', roll: '01', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                    ],
+                    class5: [
+                        { id: 's-51', name: 'জিহাদ', roll: '01', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                        { id: 's-52', name: 'জিসিম', roll: '02', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                        { id: 's-53', name: 'রাফি', roll: '03', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                        { id: 's-54', name: 'নতুন ছাত্র', roll: '04', admission: 0, book: 0, exam1: 0, exam2: 0, exam3: 0, months: emptyMonths() },
+                    ],
+                },
+                expenses: {
+                    salary: [
+                        { id: 'ex1', label: 'আব্দুল করিম স্যার', month: 'জানুয়ারি', amount: 3000, date: '2026-01-31' },
+                        { id: 'ex2', label: 'ফাতেমা ম্যাম', month: 'জানুয়ারি', amount: 2000, date: '2026-01-31' },
+                    ],
+                    books: [
+                        { id: 'ex3', label: 'প্লে-ক্লাস ৫ পাঠ্যবই ক্রয়', amount: 1500, date: '2026-01-10' },
+                    ],
+                    chalk: [
+                        { id: 'ex4', label: 'চক, ডাস্টার ও পেন্সিল', amount: 500, date: '2026-01-12' },
+                    ],
+                    rent: [
+                        { id: 'ex5', label: 'জানুয়ারি মাসের স্কুল ভাড়া', amount: 2000, date: '2026-01-05' },
+                    ],
+                    other: [
+                        { id: 'ex6', label: 'বিদ্যুৎ বিল ও অন্যান্য', amount: 800, date: '2026-01-15' },
+                    ]
+                }
+            };
+        }
+
+        let state = loadState();
+        let currentUser = null;
+        let selectedClassId = 'class5';
+        let flexibleSelectMode = false;
+        let activeFeeKeys = ['m-0'];
+        let currentHmSection = 'students';
+
+        function normalizeClassSettings(rawSettings) {
+            const out = {};
+            CLASSES.forEach(c => {
+                const s = (rawSettings && rawSettings[c.id]) ? rawSettings[c.id] : createEmptyClassSetting();
+                const monthlyDefault = Number(s.monthly) || 0;
+                const monthlyFees = Array.isArray(s.monthlyFees) && s.monthlyFees.length === 12
+                    ? s.monthlyFees.map(v => Number(v) || 0)
+                    : makeMonthlyFeeMap(monthlyDefault);
+                out[c.id] = {
+                    monthly: monthlyDefault,
+                    monthlyFees,
+                    admission: Number(s.admission) || 0,
+                    book: Number(s.book) || 0,
+                    exam1: Number(s.exam1) || 0,
+                    exam2: Number(s.exam2) || 0,
+                    exam3: Number(s.exam3) || 0,
+                };
+            });
+            return out;
+        }
+
+        function normalizeStudents(rawStudents) {
+            const base = createInitialState().students;
+            const out = {};
+            CLASSES.forEach(c => {
+                const list = (rawStudents && Array.isArray(rawStudents[c.id])) ? rawStudents[c.id] : base[c.id];
+                out[c.id] = list.map(st => ({
+                    ...st,
+                    admission: Number(st.admission) || 0,
+                    book: Number(st.book) || 0,
+                    exam1: Number(st.exam1) || 0,
+                    exam2: Number(st.exam2) || 0,
+                    exam3: Number(st.exam3) || 0,
+                    months: Array.isArray(st.months) && st.months.length === 12
+                        ? st.months.map(m => Number(m) || 0)
+                        : Array(12).fill(0)
+                }));
+            });
+            return out;
+        }
+
+        function hydrateState(parsed) {
+            const base = createInitialState();
+            const merged = {
+                ...base,
+                ...parsed,
+                updatedAt: Number((parsed && parsed.updatedAt) || 0),
+                schoolInfo: { ...base.schoolInfo, ...(parsed && parsed.schoolInfo ? parsed.schoolInfo : {}) },
+                auth: { ...base.auth, ...(parsed && parsed.auth ? parsed.auth : {}) },
+                notices: Array.isArray(parsed && parsed.notices) ? parsed.notices : base.notices,
+                notificationHistory: Array.isArray(parsed && parsed.notificationHistory) ? parsed.notificationHistory : base.notificationHistory,
+                expenses: { ...base.expenses, ...(parsed && parsed.expenses ? parsed.expenses : {}) }
+            };
+            merged.classSettings = normalizeClassSettings(parsed && parsed.classSettings ? parsed.classSettings : base.classSettings);
+            merged.students = normalizeStudents(parsed && parsed.students ? parsed.students : base.students);
+            return merged;
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    return hydrateState(JSON.parse(raw));
+                }
+            } catch (e) {
+                console.error('Failed to load local state:', e);
+            }
+            return createInitialState();
+        }
+
+        function setCloudIndicator(statusText, isOnline = true) {
+            const el = document.getElementById('cloud-sync-indicator');
+            const txt = document.getElementById('cloud-sync-text');
+            if (!el || !txt) return;
+            el.classList.remove('hidden');
+            txt.textContent = statusText;
+            el.className = `hidden sm:inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full ${
+                isOnline ? 'bg-emerald-950/40 text-emerald-100' : 'bg-amber-900/50 text-amber-100'
+            }`;
+        }
+
+        function refreshAllRenderedViews() {
+            applySchoolBranding();
+            renderClassesGrid();
+            updateUnreadBadge();
+            if (!document.getElementById('page-home').classList.contains('hidden')) {
+                renderNotices();
+            }
+            if (!document.getElementById('page-headmaster').classList.contains('hidden')) {
+                renderHeadmasterPortal();
+            }
+            if (!document.getElementById('page-fees').classList.contains('hidden')) {
+                renderFeePage();
+            }
+            if (!document.getElementById('page-tally').classList.contains('hidden')) {
+                renderTallyKhata();
+            }
+        }
+
+        function initFirebaseRealtimeSync() {
+            try {
+                if (!window.firebase || !firebaseConfig.databaseURL) {
+                    setCloudIndicator('লোকাল সেভ', false);
+                    return;
+                }
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+                rtdbRef = firebase.database().ref(FIREBASE_DB_PATH);
+                setCloudIndicator('লাইভ সংযুক্ত', true);
+
+                rtdbRef.on('value', (snapshot) => {
+                    const remoteVal = snapshot.val();
+                    if (remoteVal && typeof remoteVal === 'object') {
+                        const remoteUpdated = Number(remoteVal.updatedAt || 0);
+                        const localUpdated = Number(state.updatedAt || 0);
+                        if (remoteUpdated >= localUpdated || localUpdated === 0) {
+                            isApplyingRemoteUpdate = true;
+                            state = hydrateState(remoteVal);
+                            try {
+                                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                            } catch (_) {}
+                            refreshAllRenderedViews();
+                            isApplyingRemoteUpdate = false;
+                        }
+                        setCloudIndicator('লাইভ সিঙ্কড', true);
+                    } else if (remoteVal === null && isHeadmaster()) {
+                        state.updatedAt = Date.now();
+                        rtdbRef.set(state).catch(() => {});
+                    }
+                }, (err) => {
+                    console.warn('Firebase Realtime Database listener warning:', err);
+                    setCloudIndicator('লোকাল সেভ', false);
+                });
+            } catch (err) {
+                console.warn('Firebase init error:', err);
+                setCloudIndicator('লোকাল সেভ', false);
+            }
+        }
+
+        async function syncNowFromCloud(silent = false) {
+            if (!rtdbRef) {
+                initFirebaseRealtimeSync();
+            }
+            if (!rtdbRef) {
+                if (!silent) showToast('ডাটাবেস সংযোগ পাওয়া যায়নি', 'error');
+                return;
+            }
+            try {
+                setCloudIndicator('সিঙ্ক হচ্ছে...', true);
+                const snap = await rtdbRef.get();
+                const remoteVal = snap.val();
+                if (remoteVal && typeof remoteVal === 'object') {
+                    isApplyingRemoteUpdate = true;
+                    state = hydrateState(remoteVal);
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    } catch (_) {}
+                    refreshAllRenderedViews();
+                    isApplyingRemoteUpdate = false;
+                    setCloudIndicator('লাইভ সিঙ্কড', true);
+                    if (!silent) showToast('সর্বশেষ লাইভ তথ্য আপডেট হয়েছে!');
+                } else {
+                    if (!silent) showToast('ডাটাবেসে নতুন কোনো ডেটা নেই', 'info');
+                }
+            } catch (_) {
+                setCloudIndicator('অফলাইন ব্যাকআপ', false);
+                if (!silent) showToast('লাইভ সিঙ্ক করতে সমস্যা হয়েছে', 'error');
+            }
+        }
+
+        function saveState(skipCloud = false) {
+            state.updatedAt = Date.now();
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error('Failed to save state:', e);
+                showToast('সংরক্ষণ করতে সমস্যা হয়েছে!', 'error');
+                return;
+            }
+            if (!skipCloud && !isApplyingRemoteUpdate && rtdbRef) {
+                setCloudIndicator('সেভ হচ্ছে...', true);
+                rtdbRef.set(state)
+                    .then(() => setCloudIndicator('লাইভ সিঙ্কড', true))
+                    .catch((err) => {
+                        console.warn('Firebase set error:', err);
+                        setCloudIndicator('লোকাল সেভ', false);
+                    });
+            }
+        }
+
+        function formatTaka(num) {
+            return '৳ ' + Number(num || 0).toLocaleString('en-IN');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-sky-600' : 'bg-emerald-600';
+            el.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-bold fade-in`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => { el.remove(); }, 2800);
+        }
+
+        function isHeadmaster() {
+            return Boolean(currentUser && currentUser.role === 'admin' && currentUser.verified === true);
+        }
+
+        function denyIfNotHeadmaster() {
+            if (isHeadmaster()) return false;
+            showToast('শুধুমাত্র প্রধান শিক্ষক এই কাজটি করতে পারবেন!', 'error');
+            return true;
+        }
+
+        function applySchoolBranding() {
+            const info = state.schoolInfo || {};
+            const name = info.name || 'জিনিয়াস কিন্ডার গার্টেন';
+            const tagline = info.tagline || 'স্বাগতম! শিশুদের জন্য আনন্দদায়ক শিক্ষা';
+            const phone = info.phone || '০১৯২১৯৬১৭১৭';
+
+            document.title = `${name} - স্কুল ফি ও ট্যালি খাতা`;
+            document.getElementById('header-school-name').textContent = name;
+            document.getElementById('login-school-name').textContent = name;
+            document.getElementById('login-school-tagline').textContent = tagline;
+            document.getElementById('home-school-name').textContent = name;
+            document.getElementById('home-school-tagline').textContent = tagline;
+            document.getElementById('home-school-phone').textContent = phone;
+
+            const src = state.logo || DEFAULT_LOGO_SVG;
+            document.getElementById('login-logo').src = src;
+            document.getElementById('header-logo').src = src;
+            document.getElementById('home-logo').src = src;
+        }
+
+        function initApp() {
+            applySchoolBranding();
+            renderClassesGrid();
+            updateUnreadBadge();
+            updatePushButtonUI();
+
+            const sel = document.getElementById('expense-input-month');
+            sel.innerHTML = MONTHS.map(m => `<option value="${m}">${m}</option>`).join('');
+
+            const hmMonthSel = document.getElementById('hm-salary-month');
+            hmMonthSel.innerHTML = MONTHS.map(m => `<option value="${m}">${m}</option>`).join('');
+
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('expense-input-date').value = today;
+            document.getElementById('hm-salary-date').value = today;
+
+            const classOptionsHtml = CLASSES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            document.getElementById('hm-student-class-select').innerHTML = classOptionsHtml;
+            document.getElementById('hm-fee-class-select').innerHTML = classOptionsHtml;
+
+            initFirebaseRealtimeSync();
+
+            try {
+                const savedSession = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+                const expectedEmail = (state.auth && state.auth.email ? state.auth.email : DEFAULT_HM_EMAIL).toLowerCase();
+                if (savedSession && savedSession.role === 'admin' && (savedSession.email || '').toLowerCase() === expectedEmail) {
+                    currentUser = { role: 'admin', id: savedSession.email, verified: true };
+                    document.getElementById('app-header').classList.remove('hidden');
+                    document.getElementById('header-role-badge').textContent = 'প্রধান শিক্ষক (সেশন সক্রিয়)';
+                    updateRoleUI();
+                    openHeadmasterPortal();
+                    return;
+                }
+            } catch (_) {}
+
+            navigateTo('page-login', false);
+        }
+
+        function updateUnreadBadge() {
+            const badge = document.getElementById('unread-badge');
+            const count = Number(state.unreadNotifications || 0);
+            if (count > 0) {
+                badge.textContent = count > 9 ? '9+' : count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function recordNotification(title, body) {
+            const today = new Date().toISOString().split('T')[0];
+            state.notificationHistory = state.notificationHistory || [];
+            state.notificationHistory.unshift({
+                id: 'nh' + Date.now(),
+                title,
+                body,
+                date: today
+            });
+            state.unreadNotifications = (Number(state.unreadNotifications) || 0) + 1;
+            saveState();
+            updateUnreadBadge();
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification(title, { body, icon: state.logo || DEFAULT_LOGO_SVG });
+                } catch (_) {}
+            }
+        }
+
+        function openNotificationCenter() {
+            state.unreadNotifications = 0;
+            saveState();
+            updateUnreadBadge();
+
+            document.getElementById('clear-notif-btn').classList.toggle('hidden', !isHeadmaster());
+
+            const list = document.getElementById('notification-history-list');
+            const items = state.notificationHistory || [];
+            if (!items.length) {
+                list.innerHTML = `<p class="text-center text-slate-400 py-6 text-sm">কোনো নোটিফিকেশন ইতিহাস নেই।</p>`;
+            } else {
+                list.innerHTML = items.map(n => `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="font-bold text-slate-800 text-sm">${n.title}</p>
+                            <span class="text-[11px] text-slate-500">${n.date || ''}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">${n.body}</p>
+                    </div>
+                `).join('');
+            }
+            openModal('modal-notifications');
+        }
+
+        function clearNotificationHistory() {
+            if (denyIfNotHeadmaster()) return;
+            state.notificationHistory = [];
+            state.unreadNotifications = 0;
+            saveState();
+            updateUnreadBadge();
+            openNotificationCenter();
+        }
+
+        function updatePushButtonUI() {
+            const textEl = document.getElementById('push-status-text');
+            if (!textEl) return;
+            if (!('Notification' in window)) {
+                textEl.textContent = 'ব্রাউজারে নোটিফিকেশন নেই';
+            } else if (Notification.permission === 'granted') {
+                textEl.textContent = 'পুশ নোটিফিকেশন চালু আছে';
+            } else if (Notification.permission === 'denied') {
+                textEl.textContent = 'নোটিফিকেশন ব্লক করা আছে';
+            } else {
+                textEl.textContent = 'পুশ নোটিফিকেশন চালু করুন';
+            }
+        }
+
+        async function requestPushPermission() {
+            if (!('Notification' in window)) {
+                showToast('এই ব্রাউজার নোটিফিকেশন সাপোর্ট করে না', 'error');
+                return;
+            }
+            const perm = await Notification.requestPermission();
+            updatePushButtonUI();
+            if (perm === 'granted') {
+                showToast('পুশ নোটিফিকেশন চালু হয়েছে!');
+            } else {
+                showToast('নোটিফিকেশন অনুমতি দেওয়া হয়নি', 'info');
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const id = document.getElementById('login-identifier').value.trim().toLowerCase();
+            const pass = document.getElementById('login-password').value.trim();
+
+            const hmEmail = (state.auth && state.auth.email ? state.auth.email : DEFAULT_HM_EMAIL).toLowerCase();
+            const hmPass = state.auth && state.auth.password ? state.auth.password : DEFAULT_HM_PASS;
+
+            if (id === hmEmail && pass === hmPass) {
+                try {
+                    localStorage.setItem(SESSION_KEY, JSON.stringify({ role: 'admin', email: hmEmail, loggedInAt: Date.now() }));
+                } catch (_) {}
+                loginAs('admin', id, true);
+            } else if (id === hmEmail && pass !== hmPass) {
+                showToast('প্রধান শিক্ষকের পাসওয়ার্ড সঠিক নয়!', 'error');
+            } else if (id.length > 0 && pass.length > 0) {
+                loginAs('user', id, false);
+            } else {
+                showToast('সঠিক তথ্য দিন', 'error');
+            }
+        }
+
+        function quickLogin(role) {
+            if (role === 'user') {
+                loginAs('user', 'guardian@genius.com', false);
+            }
+        }
+
+        function loginAs(role, id, verified) {
+            const strictAdmin = Boolean(verified && role === 'admin');
+            currentUser = { role: strictAdmin ? 'admin' : 'user', id, verified: strictAdmin };
+            document.getElementById('app-header').classList.remove('hidden');
+            document.getElementById('header-role-badge').textContent =
+                isHeadmaster() ? 'প্রধান শিক্ষক (কন্ট্রোল প্যানেল)' : 'অভিভাবক (শুধু দেখার জন্য)';
+            updateRoleUI();
+            if (isHeadmaster()) {
+                openHeadmasterPortal();
+                showToast('প্রধান শিক্ষক কন্ট্রোল প্যানেলে স্বাগতম!');
+            } else {
+                navigateTo('page-home');
+                showToast('স্বাগতম! প্রধান শিক্ষকের আপডেট তথ্য সাথে সাথে দেখা যাবে।');
+            }
+        }
+
+        function logout() {
+            if (isHeadmaster()) {
+                try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
+            }
+            currentUser = null;
+            document.getElementById('app-header').classList.add('hidden');
+            document.getElementById('login-form').reset();
+            navigateTo('page-login');
+            showToast('লগআউট সম্পন্ন হয়েছে', 'info');
+        }
+
+        function updateRoleUI() {
+            const headmaster = isHeadmaster();
+            document.getElementById('header-hm-btn').classList.toggle('hidden', !headmaster);
+            document.getElementById('home-hm-portal-btn').classList.toggle('hidden', !headmaster);
+            document.getElementById('logo-upload-btn').classList.toggle('hidden', !headmaster);
+            document.getElementById('logo-edit-hint').classList.toggle('hidden', !headmaster);
+            document.getElementById('add-notice-btn').classList.toggle('hidden', !headmaster);
+            document.getElementById('toggle-settings-btn').classList.toggle('hidden', !headmaster);
+            document.getElementById('add-student-btn').classList.toggle('hidden', !headmaster);
+            document.getElementById('change-pin-btn').classList.toggle('hidden', !headmaster);
+            document.getElementById('tally-subtitle').textContent = headmaster
+                ? 'স্কুলের আয়-ব্যয় যোগ, পরিবর্তন ও ডিলিট করুন'
+                : 'স্কুলের আয়-ব্যয়ের হিসাব (শুধুমাত্র দেখার জন্য)';
+            document.getElementById('expense-section-heading').innerHTML = headmaster
+                ? '<i class="fa-solid fa-list-check text-rose-500"></i> খরচের খাতসমূহ (যোগ, পরিবর্তন বা ডিলিট করতে ক্লিক করুন)'
+                : '<i class="fa-solid fa-list-check text-rose-500"></i> খরচের খাতসমূহ (বিস্তারিত দেখতে ক্লিক করুন)';
+            document.getElementById('readonly-hint').textContent = headmaster
+                ? 'প্রধান শিক্ষক: সবকিছু পরিবর্তন, যোগ ও ডিলিট করতে পারবেন।'
+                : 'অভিভাবক: প্রধান শিক্ষক যা আপডেট করবেন সাথে সাথে তাই দেখতে পারবেন।';
+        }
+
+        function navigateTo(pageId, scrollTop = true) {
+            if (pageId === 'page-headmaster' && denyIfNotHeadmaster()) {
+                pageId = 'page-home';
+            }
+            ['page-login', 'page-home', 'page-headmaster', 'page-classes', 'page-fees', 'page-tally'].forEach(id => {
+                document.getElementById(id).classList.toggle('hidden', id !== pageId);
+            });
+            if (pageId === 'page-home') {
+                renderNotices();
+                updatePushButtonUI();
+            }
+            if (pageId === 'page-headmaster') {
+                renderHeadmasterPortal();
+            }
+            if (pageId === 'page-fees') renderFeePage();
+            if (pageId === 'page-tally') renderTallyKhata();
+            if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // ==================== HEADMASTER CONTROL PANEL ====================
+        function openHeadmasterPortal() {
+            if (denyIfNotHeadmaster()) return;
+            navigateTo('page-headmaster');
+        }
+
+        function openHmSection(sectionKey) {
+            if (denyIfNotHeadmaster()) return;
+            currentHmSection = sectionKey;
+
+            const titles = {
+                students: 'শিক্ষার্থী পরিচালনা',
+                fees: 'বেতন ও ফি নিয়ন্ত্রণ',
+                tally: 'আয়-ব্যয়ের হিসাব',
+                notices: 'নোটিশ প্রকাশ',
+                classes: 'ক্লাস পরিচালনা',
+                school: 'স্কুলের লোগো ও তথ্য',
+                notifications: 'নোটিফিকেশন',
+                security: 'নিরাপত্তা ও পাসওয়ার্ড'
+            };
+            document.getElementById('hm-workspace-title').textContent = titles[sectionKey] || 'প্রধান শিক্ষক নিয়ন্ত্রণ';
+
+            document.querySelectorAll('.hm-pane').forEach(p => p.classList.add('hidden'));
+            const activePane = document.getElementById(`hm-pane-${sectionKey}`);
+            if (activePane) activePane.classList.remove('hidden');
+
+            if (sectionKey === 'fees') loadHmFeeForm();
+            if (sectionKey === 'tally') updateHmTallyTotals();
+            if (sectionKey === 'school') populateSchoolForm();
+            if (sectionKey === 'security') populateSecurityForm();
+        }
+
+        function updateHmTallyTotals() {
+            const income = calculateTotalIncomeFromAllClasses();
+            let expense = 0;
+            Object.values(state.expenses || {}).forEach(list => {
+                (list || []).forEach(item => { expense += Number(item.amount) || 0; });
+            });
+            document.getElementById('hm-quick-income').textContent = formatTaka(income);
+            document.getElementById('hm-quick-expense').textContent = formatTaka(expense);
+        }
+
+        function populateSchoolForm() {
+            const info = state.schoolInfo || {};
+            document.getElementById('hm-school-name-input').value = info.name || '';
+            document.getElementById('hm-school-tagline-input').value = info.tagline || '';
+            document.getElementById('hm-school-phone-input').value = info.phone || '';
+        }
+
+        function saveSchoolInfoFromHm() {
+            if (denyIfNotHeadmaster()) return;
+            const name = document.getElementById('hm-school-name-input').value.trim();
+            const tagline = document.getElementById('hm-school-tagline-input').value.trim();
+            const phone = document.getElementById('hm-school-phone-input').value.trim();
+            if (!name) {
+                showToast('স্কুলের নাম লিখুন', 'error');
+                return;
+            }
+            state.schoolInfo = {
+                name,
+                tagline: tagline || 'স্বাগতম! শিশুদের জন্য আনন্দদায়ক শিক্ষা',
+                phone: phone || '০১৯২১৯৬১৭১৭'
+            };
+            saveState();
+            applySchoolBranding();
+            showToast('স্কুলের তথ্য সংরক্ষণ করা হয়েছে!');
+        }
+
+        function populateSecurityForm() {
+            document.getElementById('hm-new-admin-pass').value = state.auth && state.auth.password ? state.auth.password : DEFAULT_HM_PASS;
+            document.getElementById('hm-quick-pin-input').value = state.pin || '1234';
+        }
+
+        function saveNewAdminPassword() {
+            if (denyIfNotHeadmaster()) return;
+            const newPass = document.getElementById('hm-new-admin-pass').value.trim();
+            if (!newPass || newPass.length < 4) {
+                showToast('কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন', 'error');
+                return;
+            }
+            state.auth = {
+                email: (state.auth && state.auth.email) ? state.auth.email : DEFAULT_HM_EMAIL,
+                password: newPass
+            };
+            saveState();
+            showToast('প্রধান শিক্ষকের লগইন পাসওয়ার্ড পরিবর্তন হয়েছে!');
+        }
+
+        function savePinFromHm() {
+            if (denyIfNotHeadmaster()) return;
+            const np = document.getElementById('hm-quick-pin-input').value.trim();
+            if (!np || np.length < 4) {
+                showToast('কমপক্ষে ৪ সংখ্যার পিন দিন', 'error');
+                return;
+            }
+            state.pin = np;
+            saveState();
+            showToast('হিসাব খাতার পিন পরিবর্তন হয়েছে!');
+        }
+
+        function renderHeadmasterPortal() {
+            if (denyIfNotHeadmaster()) return;
+            document.getElementById('hm-student-class-select').value = selectedClassId;
+            document.getElementById('hm-fee-class-select').value = selectedClassId;
+            openHmSection(currentHmSection || 'students');
+        }
+
+        function loadHmFeeForm() {
+            if (denyIfNotHeadmaster()) return;
+            const clsId = document.getElementById('hm-fee-class-select').value || selectedClassId;
+            const s = state.classSettings[clsId] || createEmptyClassSetting();
+            document.getElementById('hm-set-monthly').value = Number(s.monthly) || 0;
+            document.getElementById('hm-set-admission').value = Number(s.admission) || 0;
+            document.getElementById('hm-set-book').value = Number(s.book) || 0;
+            document.getElementById('hm-set-exam1').value = Number(s.exam1) || 0;
+            document.getElementById('hm-set-exam2').value = Number(s.exam2) || 0;
+            document.getElementById('hm-set-exam3').value = Number(s.exam3) || 0;
+        }
+
+        function saveHmClassFees() {
+            if (denyIfNotHeadmaster()) return;
+            const clsId = document.getElementById('hm-fee-class-select').value;
+            const prev = state.classSettings[clsId] || createEmptyClassSetting();
+            const monthly = Number(document.getElementById('hm-set-monthly').value) || 0;
+            const admission = Number(document.getElementById('hm-set-admission').value) || 0;
+            const book = Number(document.getElementById('hm-set-book').value) || 0;
+            const exam1 = Number(document.getElementById('hm-set-exam1').value) || 0;
+            const exam2 = Number(document.getElementById('hm-set-exam2').value) || 0;
+            const exam3 = Number(document.getElementById('hm-set-exam3').value) || 0;
+
+            const oldDefault = Number(prev.monthly) || 0;
+            const updatedMonthlyFees = MONTHS.map((_, idx) => {
+                const existingVal = Array.isArray(prev.monthlyFees) ? Number(prev.monthlyFees[idx] || 0) : oldDefault;
+                return existingVal === oldDefault ? monthly : existingVal;
+            });
+
+            state.classSettings[clsId] = {
+                monthly,
+                monthlyFees: updatedMonthlyFees,
+                admission,
+                book,
+                exam1,
+                exam2,
+                exam3
+            };
+            saveState();
+            showToast(`${getClassObj(clsId).name} এর ফি নির্ধারণ সংরক্ষণ করা হয়েছে!`);
+        }
+
+        function hmOpenAddStudentForSelectedClass() {
+            if (denyIfNotHeadmaster()) return;
+            selectedClassId = document.getElementById('hm-student-class-select').value;
+            openAddStudentModal();
+        }
+
+        function hmGoToSelectedClassFees() {
+            if (denyIfNotHeadmaster()) return;
+            selectedClassId = document.getElementById('hm-student-class-select').value;
+            navigateTo('page-fees');
+        }
+
+        function hmPayTeacherSalary() {
+            if (denyIfNotHeadmaster()) return;
+            const teacher = document.getElementById('hm-salary-teacher').value.trim();
+            const month = document.getElementById('hm-salary-month').value;
+            const amount = Number(document.getElementById('hm-salary-amount').value);
+            const date = document.getElementById('hm-salary-date').value || new Date().toISOString().split('T')[0];
+
+            if (!teacher || !amount || amount <= 0) {
+                showToast('শিক্ষকের নাম এবং সঠিক বেতনের পরিমাণ লিখুন', 'error');
+                return;
+            }
+
+            if (!state.expenses.salary) state.expenses.salary = [];
+            state.expenses.salary.unshift({
+                id: 'ex' + Date.now(),
+                label: teacher,
+                month,
+                amount,
+                date
+            });
+            saveState();
+
+            document.getElementById('hm-salary-teacher').value = '';
+            document.getElementById('hm-salary-amount').value = '';
+            updateHmTallyTotals();
+            showToast(`${teacher} স্যার/ম্যামের ${month} মাসের বেতন (${formatTaka(amount)}) দেওয়া হয়েছে!`);
+        }
+
+        function hmPublishNotice() {
+            if (denyIfNotHeadmaster()) return;
+            const title = document.getElementById('hm-notice-title').value.trim();
+            const body = document.getElementById('hm-notice-body').value.trim();
+            if (!title || !body) {
+                showToast('নোটিশের শিরোনাম ও বিস্তারিত লিখুন', 'error');
+                return;
+            }
+            const today = new Date().toISOString().split('T')[0];
+            state.notices.unshift({ id: 'n' + Date.now(), title, body, date: today });
+            recordNotification('নতুন নোটিশ: ' + title, body);
+            saveState();
+
+            document.getElementById('hm-notice-title').value = '';
+            document.getElementById('hm-notice-body').value = '';
+            showToast('নতুন নোটিশ সফলভাবে প্রকাশ করা হয়েছে!');
+        }
+
+        // ==================== PAGE 1: LOGO & NOTICES ====================
+        function handleLogoUpload(e) {
+            if (denyIfNotHeadmaster()) return;
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                state.logo = ev.target.result;
+                saveState();
+                applySchoolBranding();
+                showToast('স্কুলের লোগো সফলভাবে পরিবর্তন হয়েছে!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderNotices() {
+            const list = document.getElementById('notices-list');
+            if (!state.notices.length) {
+                list.innerHTML = `<p class="text-center text-slate-400 py-4">কোনো নোটিশ প্রকাশ করা হয়নি।</p>`;
+                return;
+            }
+            const headmaster = isHeadmaster();
+            list.innerHTML = state.notices.map(n => `
+                <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-amber-900 text-base">${n.title}</h3>
+                            <p class="text-xs text-amber-700/80 mb-1"><i class="fa-regular fa-calendar"></i> ${n.date || ''}</p>
+                        </div>
+                        ${headmaster ? `
+                            <div class="flex gap-1.5 shrink-0">
+                                <button onclick="openNoticeModal('${n.id}')" class="p-1.5 text-amber-700 hover:bg-amber-200 rounded-lg" title="এডিট"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteNotice('${n.id}')" class="p-1.5 text-rose-600 hover:bg-rose-100 rounded-lg" title="মুছুন"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed mt-1">${n.body}</p>
+                </div>
+            `).join('');
+        }
+
+        function openNoticeModal(editId = '') {
+            if (denyIfNotHeadmaster()) return;
+            document.getElementById('notice-edit-id').value = editId;
+            if (editId) {
+                const n = state.notices.find(x => x.id === editId);
+                document.getElementById('notice-modal-title').textContent = 'নোটিশ এডিট করুন';
+                document.getElementById('notice-title').value = n.title;
+                document.getElementById('notice-body').value = n.body;
+            } else {
+                document.getElementById('notice-modal-title').textContent = 'নতুন নোটিশ প্রকাশ করুন';
+                document.getElementById('notice-title').value = '';
+                document.getElementById('notice-body').value = '';
+            }
+            openModal('modal-notice');
+        }
+
+        function saveNotice() {
+            if (denyIfNotHeadmaster()) return;
+            const id = document.getElementById('notice-edit-id').value;
+            const title = document.getElementById('notice-title').value.trim();
+            const body = document.getElementById('notice-body').value.trim();
+            if (!title || !body) {
+                showToast('শিরোনাম ও বিস্তারিত উভয়ই লিখুন', 'error');
+                return;
+            }
+            const today = new Date().toISOString().split('T')[0];
+            if (id) {
+                const idx = state.notices.findIndex(x => x.id === id);
+                if (idx > -1) state.notices[idx] = { ...state.notices[idx], title, body };
+                recordNotification('নোটিশ আপডেট: ' + title, body);
+            } else {
+                state.notices.unshift({ id: 'n' + Date.now(), title, body, date: today });
+                recordNotification('নতুন নোটিশ: ' + title, body);
+            }
+            saveState();
+            renderNotices();
+            closeModal('modal-notice');
+            showToast('নোটিশ সংরক্ষণ করা হয়েছে!');
+        }
+
+        function deleteNotice(id) {
+            if (denyIfNotHeadmaster()) return;
+            state.notices = state.notices.filter(x => x.id !== id);
+            saveState();
+            renderNotices();
+            showToast('নোটিশ মুছে ফেলা হয়েছে', 'info');
+        }
+
+        // ==================== PAGE 2: CLASSES ====================
+        function renderClassesGrid() {
+            const grid = document.getElementById('classes-grid');
+            grid.innerHTML = CLASSES.map(c => `
+                <button onclick="openClassFees('${c.id}')" class="bg-gradient-to-br ${c.color} text-white rounded-3xl p-5 sm:p-6 shadow-md hover:shadow-xl active:scale-95 transition flex flex-col items-center justify-center gap-3 min-h-[130px]">
+                    <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-2xl sm:text-3xl shadow-inner">
+                        <i class="fa-solid ${c.icon}"></i>
+                    </div>
+                    <span class="font-bold text-xl sm:text-2xl tracking-wide">${c.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function openClassFees(classId) {
+            selectedClassId = classId;
+            flexibleSelectMode = false;
+            activeFeeKeys = ['m-0'];
+            document.getElementById('flexible-select-toggle-btn').className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition';
+            document.getElementById('clear-flex-btn').classList.add('hidden');
+            document.getElementById('fee-settings-panel').classList.add('hidden');
+            navigateTo('page-fees');
+        }
+
+        // ==================== PAGE 3: STUDENT FEES ====================
+        function getClassObj(id) {
+            return CLASSES.find(c => c.id === id) || CLASSES[0];
+        }
+
+        function getMonthExpectedFee(settings, monthIdx) {
+            if (!settings) return 0;
+            if (Array.isArray(settings.monthlyFees) && typeof settings.monthlyFees[monthIdx] !== 'undefined') {
+                return Number(settings.monthlyFees[monthIdx]) || 0;
+            }
+            return Number(settings.monthly) || 0;
+        }
+
+        function getFeeColumnSpec(key, settings) {
+            if (key.startsWith('m-')) {
+                const idx = Number(key.split('-')[1]);
+                return { key: 'm', idx, label: MONTHS[idx], expected: getMonthExpectedFee(settings, idx) };
+            }
+            if (key === 'exam1') return { key: 'exam1', label: 'প্রথম সাময়িক', expected: Number(settings.exam1) || 0 };
+            if (key === 'exam2') return { key: 'exam2', label: 'দ্বিতীয় সাময়িক', expected: Number(settings.exam2) || 0 };
+            if (key === 'exam3') return { key: 'exam3', label: 'তৃতীয় সাময়িক', expected: Number(settings.exam3) || 0 };
+            if (key === 'admission') return { key: 'admission', label: 'ভর্তি ফি', expected: Number(settings.admission) || 0 };
+            if (key === 'book') return { key: 'book', label: 'বইয়ের টাকা', expected: Number(settings.book) || 0 };
+            return null;
+        }
+
+        function toggleFeeSettings() {
+            if (denyIfNotHeadmaster()) return;
+            const panel = document.getElementById('fee-settings-panel');
+            const isHidden = panel.classList.contains('hidden');
+            if (isHidden) {
+                const s = state.classSettings[selectedClassId] || createEmptyClassSetting();
+                document.getElementById('settings-class-name').textContent = getClassObj(selectedClassId).name;
+                document.getElementById('set-monthly').value = Number(s.monthly) || 0;
+                document.getElementById('set-admission').value = Number(s.admission) || 0;
+                document.getElementById('set-book').value = Number(s.book) || 0;
+                document.getElementById('set-exam1').value = Number(s.exam1) || 0;
+                document.getElementById('set-exam2').value = Number(s.exam2) || 0;
+                document.getElementById('set-exam3').value = Number(s.exam3) || 0;
+
+                document.getElementById('set-monthly-per-month-grid').innerHTML = MONTHS.map((m, idx) => `
+                    <div class="bg-indigo-50/70 p-1.5 rounded-lg border border-indigo-100">
+                        <label class="block text-[10px] font-bold text-indigo-900 mb-0.5">${m}</label>
+                        <input type="number" id="set-month-fee-${idx}" min="0" value="${getMonthExpectedFee(s, idx)}" class="w-full p-1.5 rounded-md border border-indigo-200 text-xs font-bold bg-white">
+                    </div>
+                `).join('');
+            }
+            panel.classList.toggle('hidden');
+        }
+
+        function applyDefaultMonthlyToAllMonths() {
+            if (denyIfNotHeadmaster()) return;
+            const defVal = Number(document.getElementById('set-monthly').value) || 0;
+            MONTHS.forEach((_, idx) => {
+                const el = document.getElementById(`set-month-fee-${idx}`);
+                if (el) el.value = defVal;
+            });
+            showToast('সব মাসে ডিফল্ট বেতন বসানো হয়েছে', 'info');
+        }
+
+        function saveClassFeeSettings() {
+            if (denyIfNotHeadmaster()) return;
+            const monthlyFees = MONTHS.map((_, idx) => {
+                const el = document.getElementById(`set-month-fee-${idx}`);
+                return el ? (Number(el.value) || 0) : (Number(document.getElementById('set-monthly').value) || 0);
+            });
+            const defaultMonthly = Number(document.getElementById('set-monthly').value) || monthlyFees[0] || 0;
+
+            state.classSettings[selectedClassId] = {
+                monthly: defaultMonthly,
+                monthlyFees,
+                admission: Number(document.getElementById('set-admission').value) || 0,
+                book: Number(document.getElementById('set-book').value) || 0,
+                exam1: Number(document.getElementById('set-exam1').value) || 0,
+                exam2: Number(document.getElementById('set-exam2').value) || 0,
+                exam3: Number(document.getElementById('set-exam3').value) || 0,
+            };
+            saveState();
+            toggleFeeSettings();
+            renderFeePage();
+            showToast('ক্লাসের মাসিক ও অন্যান্য ফি সংরক্ষণ করা হয়েছে!');
+        }
+
+        function toggleFlexibleSelectMode() {
+            flexibleSelectMode = !flexibleSelectMode;
+            const btn = document.getElementById('flexible-select-toggle-btn');
+            const clrBtn = document.getElementById('clear-flex-btn');
+
+            if (flexibleSelectMode) {
+                if (!activeFeeKeys.length) activeFeeKeys = ['m-0'];
+                btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow transition';
+                clrBtn.classList.remove('hidden');
+            } else {
+                const firstKey = activeFeeKeys[0] || 'm-0';
+                activeFeeKeys = [firstKey];
+                btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition';
+                clrBtn.classList.add('hidden');
+            }
+            renderFeePage();
+        }
+
+        function clearFlexibleSelection() {
+            activeFeeKeys = ['m-0'];
+            renderFeePage();
+        }
+
+        function handleItemTabClick(key) {
+            if (flexibleSelectMode) {
+                if (activeFeeKeys.includes(key)) {
+                    if (activeFeeKeys.length > 1) {
+                        activeFeeKeys = activeFeeKeys.filter(k => k !== key);
+                    }
+                } else {
+                    activeFeeKeys = [...activeFeeKeys, key];
+                }
+            } else {
+                activeFeeKeys = [key];
+            }
+            renderFeePage();
+        }
+
+        function renderFeePage() {
+            const cls = getClassObj(selectedClassId);
+            const settings = state.classSettings[selectedClassId] || createEmptyClassSetting();
+            const students = state.students[selectedClassId] || [];
+            document.getElementById('fee-class-title').textContent = cls.name;
+
+            document.querySelectorAll('.fee-tab').forEach(btn => {
+                const key = btn.id.replace('tab-', '');
+                const active = activeFeeKeys.includes(key);
+                btn.className = `fee-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                    active ? 'bg-emerald-600 text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`;
+            });
+
+            const cols = activeFeeKeys
+                .map(k => getFeeColumnSpec(k, settings))
+                .filter(Boolean);
+
+            const banner = document.getElementById('selected-items-banner');
+            if (cols.length > 1 || flexibleSelectMode) {
+                banner.classList.remove('hidden');
+                const names = cols.map(c => c.label).join(' + ');
+                const totalPerStudent = cols.reduce((acc, c) => acc + c.expected, 0);
+                document.getElementById('selected-items-names').textContent = `${names} (${cols.length}টি খাত)`;
+                document.getElementById('selected-items-total-fee').textContent = formatTaka(totalPerStudent);
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            const showTotalCol = cols.length > 1;
+            const thead = document.getElementById('fee-table-head');
+            thead.innerHTML = `
+                <tr>
+                    <th class="p-3 w-12">#</th>
+                    <th class="p-3">শিক্ষার্থীর নাম</th>
+                    ${cols.map(c => `<th class="p-3 text-center">${c.label}<br><span class="text-[11px] font-normal bg-emerald-800 px-2 py-0.5 rounded-full">৳${c.expected}</span></th>`).join('')}
+                    ${showTotalCol ? `<th class="p-3 text-center">মোট আদায়</th>` : ''}
+                    <th class="p-3 text-center">বকেয়া (Due)</th>
+                    <th class="p-3 text-center">অবস্থা</th>
+                </tr>
+            `;
+
+            let totalCollected = 0;
+            let totalDue = 0;
+            let partialCount = 0;
+
+            const headmaster = isHeadmaster();
+            const tbody = document.getElementById('fee-table-body');
+            if (!students.length) {
+                tbody.innerHTML = `<tr><td colspan="${cols.length + (showTotalCol ? 5 : 4)}" class="p-6 text-center text-slate-400">এই ক্লাসে কোনো শিক্ষার্থী নেই।</td></tr>`;
+            } else {
+                tbody.innerHTML = students.map((st, sIdx) => {
+                    let expectedSum = 0;
+                    let paidSum = 0;
+
+                    const cellsHtml = cols.map(c => {
+                        const val = c.key === 'm' ? Number((st.months && st.months[c.idx]) || 0) : Number(st[c.key] || 0);
+                        expectedSum += c.expected;
+                        paidSum += val;
+                        const icon = val >= c.expected && c.expected > 0
+                            ? `<i class="fa-solid fa-circle-check text-emerald-600"></i>`
+                            : val > 0
+                                ? `<i class="fa-solid fa-circle-half-stroke text-amber-500"></i>`
+                                : `<i class="fa-solid fa-circle-xmark text-rose-500"></i>`;
+                        return `<td class="p-3 text-center font-bold">${val} ${icon}</td>`;
+                    }).join('');
+
+                    const due = Math.max(0, expectedSum - paidSum);
+                    totalCollected += paidSum;
+                    totalDue += due;
+
+                    let rowBg, badge;
+                    if (paidSum >= expectedSum && expectedSum > 0) {
+                        rowBg = 'bg-emerald-50/70 hover:bg-emerald-100/70';
+                        badge = `<span class="inline-flex items-center gap-1 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-check"></i> Paid</span>`;
+                    } else if (paidSum > 0) {
+                        partialCount++;
+                        rowBg = 'bg-amber-50/80 hover:bg-amber-100/70';
+                        badge = `<span class="inline-flex items-center gap-1 bg-amber-400 text-amber-950 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-clock"></i> Partial</span>`;
+                    } else {
+                        rowBg = 'bg-rose-50/80 hover:bg-rose-100/70';
+                        badge = `<span class="inline-flex items-center gap-1 bg-rose-500 text-white text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-xmark"></i> Unpaid</span>`;
+                    }
+
+                    return `
+                        <tr class="${rowBg} transition ${headmaster ? 'cursor-pointer' : ''}" onclick="${headmaster ? `openEditStudentModal('${st.id}')` : ''}">
+                            <td class="p-3 font-bold text-slate-600">${sIdx + 1}</td>
+                            <td class="p-3">
+                                <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                                    ${st.name}
+                                    ${headmaster ? `<i class="fa-solid fa-pen text-[10px] text-slate-400"></i>` : ''}
+                                </div>
+                                <div class="text-[11px] text-slate-500">রোল: ${st.roll}</div>
+                            </td>
+                            ${cellsHtml}
+                            ${showTotalCol ? `<td class="p-3 text-center font-bold text-emerald-700">৳ ${paidSum}</td>` : ''}
+                            <td class="p-3 text-center font-bold ${due > 0 ? 'text-rose-600' : 'text-emerald-700'}">৳ ${due}</td>
+                            <td class="p-3 text-center">${badge}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('sum-total-students').textContent = students.length;
+            document.getElementById('sum-total-collected').textContent = formatTaka(totalCollected);
+            document.getElementById('sum-partial-count').textContent = partialCount;
+            document.getElementById('sum-total-due').textContent = formatTaka(totalDue);
+        }
+
+        function updateModalFeeHints() {
+            const s = state.classSettings[selectedClassId] || createEmptyClassSetting();
+            document.getElementById('hint-admission').textContent = `(৳${s.admission || 0})`;
+            document.getElementById('hint-book').textContent = `(৳${s.book || 0})`;
+            document.getElementById('hint-exam1').textContent = `(৳${s.exam1 || 0})`;
+            document.getElementById('hint-exam2').textContent = `(৳${s.exam2 || 0})`;
+            document.getElementById('hint-exam3').textContent = `(৳${s.exam3 || 0})`;
+        }
+
+        function setSingleFieldFull(inputId, settingKey) {
+            if (denyIfNotHeadmaster()) return;
+            const s = state.classSettings[selectedClassId] || createEmptyClassSetting();
+            const el = document.getElementById(inputId);
+            if (el) el.value = Number(s[settingKey]) || 0;
+        }
+
+        function setSingleMonthFull(monthIdx) {
+            if (denyIfNotHeadmaster()) return;
+            const s = state.classSettings[selectedClassId] || createEmptyClassSetting();
+            const el = document.getElementById(`edit-month-${monthIdx}`);
+            if (el) el.value = getMonthExpectedFee(s, monthIdx);
+        }
+
+        function fillSelectedActiveItemsWithFullFee() {
+            if (denyIfNotHeadmaster()) return;
+            const s = state.classSettings[selectedClassId] || createEmptyClassSetting();
+            activeFeeKeys.forEach(key => {
+                if (key.startsWith('m-')) {
+                    const idx = Number(key.split('-')[1]);
+                    setSingleMonthFull(idx);
+                } else if (key === 'admission') {
+                    document.getElementById('edit-admission').value = Number(s.admission) || 0;
+                } else if (key === 'book') {
+                    document.getElementById('edit-book').value = Number(s.book) || 0;
+                } else if (key === 'exam1') {
+                    document.getElementById('edit-exam1').value = Number(s.exam1) || 0;
+                } else if (key === 'exam2') {
+                    document.getElementById('edit-exam2').value = Number(s.exam2) || 0;
+                } else if (key === 'exam3') {
+                    document.getElementById('edit-exam3').value = Number(s.exam3) || 0;
+                }
+            });
+            showToast('নির্বাচিত খাতগুলোতে নির্ধারিত পূর্ণ ফি বসানো হয়েছে', 'info');
+        }
+
+        function clearAllFeeInputsInModal() {
+            if (denyIfNotHeadmaster()) return;
+            document.getElementById('edit-admission').value = 0;
+            document.getElementById('edit-book').value = 0;
+            document.getElementById('edit-exam1').value = 0;
+            document.getElementById('edit-exam2').value = 0;
+            document.getElementById('edit-exam3').value = 0;
+            MONTHS.forEach((_, i) => {
+                const el = document.getElementById(`edit-month-${i}`);
+                if (el) el.value = 0;
+            });
+            showToast('সব ফি ঘর শূন্য করা হয়েছে', 'info');
+        }
+
+        function openAddStudentModal() {
+            if (denyIfNotHeadmaster()) return;
+            document.getElementById('student-modal-title').textContent = `নতুন শিক্ষার্থী যোগ করুন (${getClassObj(selectedClassId).name})`;
+            document.getElementById('edit-student-id').value = '';
+            document.getElementById('edit-student-name').value = '';
+            const count = (state.students[selectedClassId] || []).length + 1;
+            document.getElementById('edit-student-roll').value = String(count).padStart(2, '0');
+            document.getElementById('edit-admission').value = 0;
+            document.getElementById('edit-book').value = 0;
+            document.getElementById('edit-exam1').value = 0;
+            document.getElementById('edit-exam2').value = 0;
+            document.getElementById('edit-exam3').value = 0;
+            document.getElementById('delete-student-btn').classList.add('hidden');
+            updateModalFeeHints();
+            renderMonthsInputs(Array(12).fill(0));
+            openModal('modal-student');
+        }
+
+        function openEditStudentModal(studentId) {
+            if (denyIfNotHeadmaster()) return;
+            const st = state.students[selectedClassId].find(s => s.id === studentId);
+            if (!st) return;
+            document.getElementById('student-modal-title').textContent = `ফি এডিট: ${st.name}`;
+            document.getElementById('edit-student-id').value = st.id;
+            document.getElementById('edit-student-name').value = st.name;
+            document.getElementById('edit-student-roll').value = st.roll;
+            document.getElementById('edit-admission').value = st.admission || 0;
+            document.getElementById('edit-book').value = st.book || 0;
+            document.getElementById('edit-exam1').value = st.exam1 || 0;
+            document.getElementById('edit-exam2').value = st.exam2 || 0;
+            document.getElementById('edit-exam3').value = st.exam3 || 0;
+            document.getElementById('delete-student-btn').classList.remove('hidden');
+            updateModalFeeHints();
+            renderMonthsInputs(st.months);
+            openModal('modal-student');
+        }
+
+        function renderMonthsInputs(monthsArr) {
+            const settings = state.classSettings[selectedClassId] || createEmptyClassSetting();
+            document.getElementById('edit-months-grid').innerHTML = MONTHS.map((m, i) => {
+                const fixedFee = getMonthExpectedFee(settings, i);
+                return `
+                    <div class="bg-white/80 p-1.5 rounded-xl border border-emerald-200/80">
+                        <label class="block text-[10px] font-bold text-emerald-900 mb-0.5">${m} <span class="text-slate-500">(৳${fixedFee})</span></label>
+                        <div class="flex gap-1">
+                            <input type="number" id="edit-month-${i}" min="0" value="${(monthsArr && monthsArr[i]) || 0}" class="w-full p-1.5 rounded-lg border border-emerald-200 font-bold text-sm bg-white">
+                            <button type="button" onclick="setSingleMonthFull(${i})" class="px-1.5 bg-emerald-200 hover:bg-emerald-300 text-emerald-900 rounded-lg text-[10px] font-bold shrink-0">পূর্ণ</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function fillAllMonthsWithFixedFee() {
+            if (denyIfNotHeadmaster()) return;
+            MONTHS.forEach((_, i) => {
+                setSingleMonthFull(i);
+            });
+            showToast('সব মাসে নির্ধারিত বেতন বসানো হয়েছে', 'info');
+        }
+
+        function saveStudent() {
+            if (denyIfNotHeadmaster()) return;
+            const id = document.getElementById('edit-student-id').value;
+            const name = document.getElementById('edit-student-name').value.trim();
+            const roll = document.getElementById('edit-student-roll').value.trim();
+            if (!name) {
+                showToast('শিক্ষার্থীর নাম লিখুন', 'error');
+                return;
+            }
+            const months = MONTHS.map((_, i) => Number(document.getElementById(`edit-month-${i}`).value) || 0);
+            const obj = {
+                id: id || ('st-' + Date.now()),
+                name,
+                roll: roll || '00',
+                admission: Number(document.getElementById('edit-admission').value) || 0,
+                book: Number(document.getElementById('edit-book').value) || 0,
+                exam1: Number(document.getElementById('edit-exam1').value) || 0,
+                exam2: Number(document.getElementById('edit-exam2').value) || 0,
+                exam3: Number(document.getElementById('edit-exam3').value) || 0,
+                months
+            };
+
+            if (!state.students[selectedClassId]) state.students[selectedClassId] = [];
+            if (id) {
+                const idx = state.students[selectedClassId].findIndex(s => s.id === id);
+                if (idx > -1) state.students[selectedClassId][idx] = obj;
+            } else {
+                state.students[selectedClassId].push(obj);
+            }
+            saveState();
+            renderFeePage();
+            if (!document.getElementById('page-headmaster').classList.contains('hidden')) {
+                renderHeadmasterPortal();
+            }
+            closeModal('modal-student');
+            showToast('শিক্ষার্থীর তথ্য ও ফি হিসাব সংরক্ষণ করা হয়েছে!');
+        }
+
+        function deleteStudent() {
+            if (denyIfNotHeadmaster()) return;
+            const id = document.getElementById('edit-student-id').value;
+            if (!id) return;
+            state.students[selectedClassId] = state.students[selectedClassId].filter(s => s.id !== id);
+            saveState();
+            renderFeePage();
+            closeModal('modal-student');
+            showToast('শিক্ষার্থী মুছে ফেলা হয়েছে', 'info');
+        }
+
+        // ==================== LOCK PIN & PAGE 4: TALLY KHATA ====================
+        function openPinModal() {
+            document.getElementById('pin-input').value = '';
+            document.getElementById('pin-error').classList.add('hidden');
+            openModal('modal-pin');
+            setTimeout(() => document.getElementById('pin-input').focus(), 150);
+        }
+
+        function verifyPin() {
+            const val = document.getElementById('pin-input').value.trim();
+            if (val === state.pin) {
+                closeModal('modal-pin');
+                navigateTo('page-tally');
+                showToast('হিসাব খাতা আনলক হয়েছে!');
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        }
+
+        function openChangePinModal() {
+            if (denyIfNotHeadmaster()) return;
+            document.getElementById('new-pin-input').value = '';
+            openModal('modal-change-pin');
+        }
+
+        function saveNewPin() {
+            if (denyIfNotHeadmaster()) return;
+            const np = document.getElementById('new-pin-input').value.trim();
+            if (!np || np.length < 4) {
+                showToast('কমপক্ষে ৪ সংখ্যার পিন দিন', 'error');
+                return;
+            }
+            state.pin = np;
+            saveState();
+            closeModal('modal-change-pin');
+            showToast('নতুন পিন সফলভাবে সেট হয়েছে!');
+        }
+
+        function calculateTotalIncomeFromAllClasses() {
+            let total = 0;
+            Object.values(state.students || {}).forEach(list => {
+                (list || []).forEach(st => {
+                    total += (Number(st.admission) || 0)
+                           + (Number(st.book) || 0)
+                           + (Number(st.exam1) || 0)
+                           + (Number(st.exam2) || 0)
+                           + (Number(st.exam3) || 0)
+                           + (st.months || []).reduce((a, b) => a + (Number(b) || 0), 0);
+                });
+            });
+            return total;
+        }
+
+        function renderTallyKhata() {
+            const totalIncome = calculateTotalIncomeFromAllClasses();
+            let totalExpense = 0;
+
+            const catTotals = {};
+            EXPENSE_CATEGORIES.forEach(c => {
+                const sum = (state.expenses[c.key] || []).reduce((a, item) => a + (Number(item.amount) || 0), 0);
+                catTotals[c.key] = sum;
+                totalExpense += sum;
+            });
+
+            const balance = totalIncome - totalExpense;
+            document.getElementById('tally-total-income').textContent = formatTaka(totalIncome);
+            document.getElementById('tally-total-expense').textContent = formatTaka(totalExpense);
+            document.getElementById('tally-balance').textContent = formatTaka(balance);
+
+            const grid = document.getElementById('expense-categories-grid');
+            grid.innerHTML = EXPENSE_CATEGORIES.map(c => {
+                const sum = catTotals[c.key];
+                const pct = totalExpense > 0 ? Math.round((sum / totalExpense) * 100) : 0;
+                const count = (state.expenses[c.key] || []).length;
+                return `
+                    <button onclick="openExpenseModal('${c.key}')" class="text-left bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-2xl p-4 transition shadow-sm">
+                        <div class="flex items-center justify-between gap-3 mb-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl ${c.color} flex items-center justify-center text-lg">
+                                    <i class="fa-solid ${c.icon}"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">${c.name}</h4>
+                                    <p class="text-[11px] text-slate-500">${count} টি এন্ট্রি</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-lg text-slate-800">${formatTaka(sum)}</p>
+                                <p class="text-[11px] font-semibold text-slate-500">${pct}%</p>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="${c.bar} h-full rounded-full transition-all" style="width: ${pct}%"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function openExpenseModal(catKey) {
+            const cat = EXPENSE_CATEGORIES.find(c => c.key === catKey);
+            if (!cat) return;
+            const headmaster = isHeadmaster();
+            document.getElementById('expense-cat-key').value = catKey;
+            document.getElementById('expense-modal-title').textContent = headmaster ? cat.name : `${cat.name} (শুধু দেখার জন্য)`;
+            document.getElementById('expense-label-field').textContent = cat.labelField;
+            document.getElementById('expense-input-label').value = '';
+            document.getElementById('expense-input-amount').value = '';
+
+            const isSalary = catKey === 'salary';
+            document.getElementById('expense-month-wrapper').classList.toggle('hidden', !isSalary);
+            document.getElementById('expense-add-form').classList.toggle('hidden', !headmaster);
+
+            renderExpenseEntries(catKey);
+            openModal('modal-expense');
+        }
+
+        function renderExpenseEntries(catKey) {
+            const list = document.getElementById('expense-entries-list');
+            const items = state.expenses[catKey] || [];
+            const headmaster = isHeadmaster();
+
+            if (!items.length) {
+                list.innerHTML = `<p class="text-center text-slate-400 py-4 text-sm">এখনো কোনো খরচ যুক্ত হয়নি।</p>`;
+                return;
+            }
+            list.innerHTML = items.map(item => `
+                <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-3">
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm">${item.label}</p>
+                        <p class="text-[11px] text-slate-500">
+                            ${item.month ? `<span class="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-semibold mr-1">${item.month}</span>` : ''}
+                            ${item.date || ''}
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-rose-600">${formatTaka(item.amount)}</span>
+                        ${headmaster ? `<button onclick="deleteExpenseEntry('${catKey}', '${item.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addExpenseEntry() {
+            if (denyIfNotHeadmaster()) return;
+            const catKey = document.getElementById('expense-cat-key').value;
+            const label = document.getElementById('expense-input-label').value.trim();
+            const amount = Number(document.getElementById('expense-input-amount').value);
+            const date = document.getElementById('expense-input-date').value;
+            const month = catKey === 'salary' ? document.getElementById('expense-input-month').value : null;
+
+            if (!label || !amount || amount <= 0) {
+                showToast('বিবরণ এবং সঠিক টাকার পরিমাণ লিখুন', 'error');
+                return;
+            }
+            const entry = { id: 'ex' + Date.now(), label, amount, date };
+            if (month) entry.month = month;
+
+            if (!state.expenses[catKey]) state.expenses[catKey] = [];
+            state.expenses[catKey].unshift(entry);
+            saveState();
+
+            document.getElementById('expense-input-label').value = '';
+            document.getElementById('expense-input-amount').value = '';
+            renderExpenseEntries(catKey);
+            renderTallyKhata();
+            if (!document.getElementById('page-headmaster').classList.contains('hidden')) {
+                renderHeadmasterPortal();
+            }
+            showToast('খরচ সফলভাবে যুক্ত হয়েছে!');
+        }
+
+        function deleteExpenseEntry(catKey, entryId) {
+            if (denyIfNotHeadmaster()) return;
+            state.expenses[catKey] = (state.expenses[catKey] || []).filter(i => i.id !== entryId);
+            saveState();
+            renderExpenseEntries(catKey);
+            renderTallyKhata();
+            if (!document.getElementById('page-headmaster').classList.contains('hidden')) {
+                renderHeadmasterPortal();
+            }
+            showToast('খরচ মুছে ফেলা হয়েছে', 'info');
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
